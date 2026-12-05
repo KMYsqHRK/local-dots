@@ -23,6 +23,22 @@ max_tokens = 1024
 context_tokens = 16384    # サーバーの --context と合わせる
 thinking = false          # Qwen の思考モード。16K 以上なら true も試す価値あり
 
+# --- 試しに別のモデルで動かす: python -m localdots --backend qwen4 run <dot>
+# [backend] の上に、ここに書いた項目だけを重ねる。
+
+# Qwen4-35B-A3B(Strata 0.2.26 以降)。8GB のカードでは compact しか RAM に収まらない。
+# ポートを 8081 に分けて、8080 で動いている Qwen3.6 と取り違えないようにする。
+# フラグは利用者の報告からで、まだ未確認。先に `strata launch ... --plan` で確かめる。
+[backends.qwen4]
+base_url = "http://127.0.0.1:8081/v1"
+start_cmd = [
+  "strata", "launch", "--family", "qwen4-35b-a3b", "--model", "compact",
+  "--context", "16k", "--parallel", "1", "--mtp", "off", "--vision", "off",
+  "--access", "local", "--port", "8081",
+  "--yes", "--no-tui",
+]
+startup_timeout_s = 900   # 初回は読み込みに時間がかかる
+
 [paths]
 dots_dir = "dots"
 state_dir = "state"

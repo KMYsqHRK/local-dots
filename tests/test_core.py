@@ -172,6 +172,27 @@ class RootConfigTest(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_backend_profiles(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "localdots.toml").write_text(
+                '[backend]\nbase_url = "http://a/v1"\ntemperature = 0.3\nstart_cmd = ["s", "q36"]\n'
+                '[backends.qwen4]\nbase_url = "http://b/v1"\nstart_cmd = ["s", "q4"]\n', encoding="utf-8")
+            from localdots.config import load_app
+
+            plain = load_app(tmp)
+            self.assertEqual((plain.backend.base_url, plain.backend_name), ("http://a/v1", ""))
+            q4 = load_app(tmp, backend="qwen4")
+            self.assertEqual((q4.backend.base_url, q4.backend.start_cmd), ("http://b/v1", ["s", "q4"]))
+            self.assertEqual((q4.backend.temperature, q4.backend_name), (0.3, "qwen4"))  # 書いていない項目は [backend] のまま
+            with self.assertRaises(ConfigError):
+                load_app(tmp, backend="nope")
+            (tmp / "localdots.toml").write_text('[backends.qwen4]\nport = 1\n', encoding="utf-8")
+            with self.assertRaises(ConfigError):
+                load_app(tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
 
 class RunDotTest(TempApp):
     def test_param_sweep_run(self):

@@ -28,6 +28,16 @@ python -m localdots new my-dot            # 新しい担当のひな形
 
 Strata をすでに手で起動している場合や、起動・停止させたくない場合は `--no-manage` を付けます。
 
+### 別のモデルを試す
+
+`localdots.toml` の `[backends.<名前>]` に、`[backend]` と違う項目だけを書いておくと、`--backend <名前>` を付けたときだけそちらで動きます。付けなければ、これまでどおり `[backend]` です。
+
+```powershell
+python -m localdots --backend qwen4 run robotics-trends   # Qwen4-35B-A3B(ポート 8081)で一度だけ動かす
+```
+
+速さを比べるときは、Strata のエンジンのログに出る `prompt ... read in ... (xx tok/s)` と `generated ... (xx tok/s)` を見ます。Qwen3.6 は、RTX 3050 で読み込みが約 120、生成が約 28 トークン/秒です。
+
 ### 定期実行
 
 `tick` を15分ごとに呼ぶタスクを登録します(期限の来た担当が無ければ、LLM は起動しません)。

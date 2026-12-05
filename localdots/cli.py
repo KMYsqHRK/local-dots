@@ -95,9 +95,16 @@ def _logger(app, echo: bool = True):
     return log
 
 
+def _run_logger(app):
+    log = _logger(app)
+    if app.backend_name:
+        log(f"[backend] {app.backend_name} を使います({app.backend.base_url})")
+    return log
+
+
 def cmd_run(app, dots, args) -> int:
     targets = [_get(dots, n) for n in args.names]
-    results = run_dots(app, targets, manage=False if args.no_manage else None, log=_logger(app))
+    results = run_dots(app, targets, manage=False if args.no_manage else None, log=_run_logger(app))
     return 0 if all(r.outcome != "error" for r in results) else 1
 
 
@@ -106,7 +113,7 @@ def cmd_tick(app, dots, args) -> int:
     if not targets:
         print("期限の来た dot はありません")
         return 0
-    results = run_dots(app, targets, manage=False if args.no_manage else None, log=_logger(app))
+    results = run_dots(app, targets, manage=False if args.no_manage else None, log=_run_logger(app))
     return 0 if all(r.outcome != "error" for r in results) else 1
 
 
@@ -170,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p = argparse.ArgumentParser(prog="localdots", description="ローカル LLM で動く、担当を持ったエージェント")
     p.add_argument("--root", type=Path, help="localdots.toml のあるフォルダー(省略時はカレントから探す)")
+    p.add_argument("--backend", help="localdots.toml の [backends.<名前>] で動かす(例: qwen4)。省略時は [backend]")
     sub = p.add_subparsers(dest="command", required=True)
 
     sub.add_parser("list", help="dot の一覧と、次に動く時刻")
@@ -197,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         "inbox": cmd_inbox, "answer": cmd_answer, "new": cmd_new,
     }
     try:
-        app = load_app(args.root or _find_root(Path.cwd()))
+        app = load_app(args.root or _find_root(Path.cwd()), backend=args.backend)
         dotenv.load(app.root / ".env")  # メールのパスワードや API キー(git に入れない)
         dots = load_dots(app)
         return commands[args.command](app, dots, args)

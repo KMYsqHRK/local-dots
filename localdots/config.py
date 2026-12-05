@@ -60,6 +60,7 @@ class AppConfig:
     backend: BackendConfig
     dots_dir: Path
     state_dir: Path
+    backend_name: str = ""  # [backends.<name>] を選んだときの名前。空なら [backend] のまま
     # localdots.toml の [dots.<name>]。dot.toml の enabled / [schedule] / [settings] を上書きする
     dot_overrides: dict[str, dict] = field(default_factory=dict)
 
@@ -95,7 +96,8 @@ def _read_toml(path: Path) -> dict:
         raise ConfigError(f"{path}: {e}") from e
 
 
-def load_app(root: Path) -> AppConfig:
+def load_app(root: Path, backend: str | None = None) -> AppConfig:
+    """backend に名前を渡すと、[backend] の上に [backends.<name>] を重ねる(別のモデルを試すとき)。"""
     root = root.resolve()
     raw = _read_toml(root / CONFIG_FILE) if (root / CONFIG_FILE).exists() else {}
     known = BackendConfig.__dataclass_fields__
@@ -103,6 +105,15 @@ def load_app(root: Path) -> AppConfig:
     unknown = set(b) - set(known)
     if unknown:
         raise ConfigError(f"[backend] に知らない項目があります: {', '.join(sorted(unknown))}")
+    profiles = raw.get("backends", {})
+    for name, prof in profiles.items():
+        unknown = set(prof) - set(known)
+        if unknown:
+            raise ConfigError(f"[backends.{name}] に知らない項目があります: {', '.join(sorted(unknown))}")
+    if backend:
+        if backend not in profiles:
+            raise ConfigError(f"backend {backend!r} が localdots.toml にありません。あるのは: {', '.join(profiles) or 'なし'}")
+        b = {**b, **profiles[backend]}
     paths = raw.get("paths", {})
     overrides = raw.get("dots", {})
     for name, o in overrides.items():
@@ -112,6 +123,7 @@ def load_app(root: Path) -> AppConfig:
     return AppConfig(
         root=root,
         backend=BackendConfig(**b),
+        backend_name=backend or "",
         dots_dir=root / paths.get("dots_dir", "dots"),
         state_dir=root / paths.get("state_dir", "state"),
         dot_overrides=overrides,
