@@ -1,0 +1,418 @@
+[
+ {
+  "id": "arxiv:1804.03786",
+  "title": "Nonlinear 3D Face Morphable Model",
+  "year": 2018,
+  "citations": 440,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/1804.03786",
+  "record": {
+   "summary": "制約のない2D顔画像のみから、3Dスキャンなしで非線形な3D顔モデル（Nonlinear 3DMM）を学習するフレームワークを提案した。エンコーダでパラメータを推定し、デコーダで形状・テクスチャへマッピングした後、解析的に微分可能なレンダリング層を用いて画像を再構成する。この手法により、従来の線形モデルよりも優れた表現力を実現し、顔整列や3D復元の精度向上に貢献した。",
+   "novelty": "3Dスキャンデータに依存せず、制約のない2D画像のみから非線形な3DMMをエンドツーエンドで学習可能にした点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "s2:0e03fc69fdfb33742dd4ae0977298b3cabdf579b",
+  "title": "Differentiable Physics and Stable Modes for Tool-Use and Manipulation Planning",
+  "year": 2018,
+  "citations": 391,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://www.semanticscholar.org/paper/0e03fc69fdfb33742dd4ae0977298b3cabdf579b",
+  "record": {
+   "summary": "物理推論とマニピュレーション計画を、一階述語論理と幾何学を統合したLogic-Geometric Programmingという最適化問題として定式化する手法を提案した。これにより、論理的な制約を満たしつつ、物理的な実行可能性を考慮したプランニングが可能になる。ツール使用を含む複雑なマニピュレーションタスクへの適用例が示されている。",
+   "novelty": "一階述語論理と幾何学的最適化を統合し、論理的制約と物理的実行可能性を同時に扱えるプランニング枠組みを提供した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:1808.09560",
+  "title": "On Learning 3D Face Morphable Model from In-the-Wild Images",
+  "year": 2018,
+  "citations": 172,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/1808.09560",
+  "skipped": "コンピュータビジョン（顔3D復元）の論文であり、ロボティクスや微分可能シミュレーションの直接的な対象ではないため。"
+ },
+ {
+  "id": "s2:249e57c2b9d9d8eae584a1988d036c0f08d13315",
+  "title": "Mitsuba 2",
+  "year": 2019,
+  "citations": 237,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://www.semanticscholar.org/paper/249e57c2b9d9d8eae584a1988d036c0f08d13315",
+  "record": {
+   "summary": "微分可能レンダリングを含む多様な用途に対応するため、テンプレートメタプログラミングを用いて型や制御フローをコンパイル時に自動変換するVersatileなレンダラフレームワークMitsuba 2を提案した。これにより、色表現の変更やベクトル化など、異なるアプリケーション向けの効率的な実装を手動で再設計することなく生成できる。",
+   "novelty": "テンプレートメタプログラミングを活用し、コンパイル時にアルゴリズムの内部表現を自動変換することで、微分可能レンダリングなど多様な用途に柔軟かつ効率的に対応可能なフレームワークを実現した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2007.02442",
+  "title": "GRAF: Generative Radiance Fields for 3D-Aware Image Synthesis",
+  "year": 2020,
+  "citations": 1011,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2007.02442",
+  "record": {
+   "summary": "生成モデルと放射場（Radiance Fields）を組み合わせ、未配置の2D画像のみから3D一貫性のある高解像度画像の合成を実現するGRAFを提案した。ラジエンスフィールドはボクセル表現に比べて空間分解能の制約が少なく、カメラとシーン特性の分離が可能であり、再構築の不確実性に対しても頑健である。マルチスケッチベースの識別子を用いることで、高解像度画像の合成に成功し、放射場が生成画像合成において強力な表現であることを示した。",
+   "novelty": "ボクセルベースの手法に代わり、放射場（Radiance Fields）を生成モデルと組み合わせることで、3D空間の粗い離散化に縛られず、カメラとシーン特性を分離しながら高解像度な3D一貫性のある画像合成を実現した点。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "arxiv:2004.03805",
+  "title": "State of the Art on Neural Rendering",
+  "year": 2020,
+  "citations": 553,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2004.03805",
+  "record": {
+   "summary": "ニューラルレンダリング分野の動向をまとめたサーベイ論文で、古典的なコンピュータグラフィックス技術と深層生成モデルを組み合わせた手法について解説した。微分可能レンダリングのネットワーク学習への統合など、制御の種類やパイプラインのどの部分を学習するかといった重要な側面に焦点を当てた。",
+   "novelty": "ニューラルレンダリングという新興分野における、古典CGと深層学習の融合手法の全体像と制御に関する重要な側面を体系的に整理したサーベイを提供した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2001.07457",
+  "title": "Learning to Control PDEs with Differentiable Physics",
+  "year": 2020,
+  "citations": 256,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2001.07457",
+  "record": {
+   "summary": "微分可能PDEソルバと予測子・補正器スキームを組み合わせて、Navier-Stokes方程式などの複雑な非線形物理システムを長期間にわたって制御する手法を提案した。勾配情報を活用することで、ニューラルネットワークが物理システムの理解を深め、複数のPDEを含むタスクで制御を実現可能にした。",
+   "novelty": "微分可能シミュレータを用いることで、従来の手法では困難だった複雑な非線形物理システムに対する長期間のニューラルネットワーク制御を実現した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2011.04217",
+  "title": "NeuralSim: Augmenting Differentiable Simulators with Neural Networks",
+  "year": 2020,
+  "citations": 201,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2011.04217",
+  "record": {
+   "summary": "微分可能剛体物理エンジンにニューラルネットワークを組み合わせ、摩擦接触などの複雑なダイナミクスを学習するハイブリッドシミュレータNeuralSimを提案した。従来の解析モデルでは捉えきれない効果を補完しつつ、データ駆動型モデルよりも少ないデータで訓練可能であることを示した。実機での四足ロボット制御において、QPSolverの置き換えにより10倍の高速化を実現し、制御遅延を大幅に改善した。",
+   "novelty": "微分可能シミュレータにニューラルネットワークをハイブリッドさせることで、解析モデルの汎用性とデータ駆動モデルの柔軟性を兼ね備え、実機制御における計算速度の大幅向上を実現した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2007.02168",
+  "title": "Scalable Differentiable Physics for Learning and Control",
+  "year": 2020,
+  "citations": 150,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2007.02168",
+  "record": {
+   "summary": "メッシュ表現と接触のスパース性を利用し、多数の物体とその相互作用を扱えるスケーラブルな微分可能物理フレームワークを提案した。非線形制約を持つ最適化の陰関数微分を加速することで、従来の粒子ベース手法と比較して最大2桁少ないメモリと計算量で実行可能にした。逆問題や制御シナリオでの実験により、勾配不要法やモデルフリー法を少なくとも1桁上回る性能を示した。",
+   "novelty": "メッシュ表現と接触の局所処理、および陰関数微分の加速により、大規模な物体相互作用を扱う微分可能物理シミュレーションのスケーラビリティと計算効率を大幅に向上させた点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2010.09125",
+  "title": "Image GANs meet Differentiable Rendering for Inverse Graphics and Interpretable 3D Neural Rendering",
+  "year": 2020,
+  "citations": 143,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2010.09125",
+  "record": {
+   "summary": "GANが学習した暗黙的な3D知識を、微分可能レンダリングを用いて明示的な3D特性に分離・解釈可能にする手法を提案した。GANを多視点データ生成器として利用し、逆グラフィックスネットワークを訓練することで、単一画像からの高精度な3D復元を実現した。従来の多視点依存の手法や、解釈性の低い潜在空間操作を超え、制御可能な3Dニューラルレンダリングとしての可能性を示した。",
+   "novelty": "生成モデル（GAN）の潜在空間と微分可能レンダリングを組み合わせ、暗黙的な3D知識を物理的に解釈可能な特性に分離し、単一画像からの高精度な3D復元と制御を実現した点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2104.03311",
+  "title": "PlasticineLab: A Soft-Body Manipulation Benchmark with Differentiable Physics",
+  "year": 2021,
+  "citations": 195,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2104.03311",
+  "record": {
+   "summary": "微分可能物理エンジンを用いた軟体変形タスクのベンチマークプラットフォームPlasticineLabを提案した。剛体だけでなく弾性・塑性変形を含む環境で、勾配ベース手法と強化学習手法のパフォーマンスを比較評価した。勾配法は短期計画では優れているが長期計画には課題が残ることを示し、両者の融合や新アルゴリズム開発の基盤となった。",
+   "novelty": "微分可能物理エンジンを用いた軟体変形タスクのベンチマークを提供し、勾配ベース手法と強化学習手法の特性を明確に比較評価した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2101.05917",
+  "title": "DiffPD: Differentiable Projective Dynamics",
+  "year": 2021,
+  "citations": 186,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2101.05917",
+  "record": {
+   "summary": "Projective Dynamicsのフレームワークに基づいた高速な微分可能軟体シミュレータDiffPDを提案した。順方向シミュレーションで得られたCholesky分解の結果を活用し、逆伝播（勾配計算）を大幅に高速化した。接触モデルもサポートし、システム同定や軌道最適化において従来の手法より4〜19倍高速に動作することを実証した。",
+   "novelty": "Projective Dynamicsの順方向計算で得られた行列分解結果を逆伝播に再利用することで、微分可能軟体シミュレーションの勾配計算効率を飛躍的に向上させた点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2104.02646",
+  "title": "gradSim: Differentiable simulation for system identification and visuomotor control",
+  "year": 2021,
+  "citations": 170,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2104.02646",
+  "record": {
+   "summary": "微分可能マルチフィジックスシミュレータと微分可能レンダリングを組み合わせ、動画ピクセルから物理特性を直接推定するフレームワークgradSimを提案した。3Dラベルに依存せず、ダイナミクスとレンダリングを一貫した計算グラフとして扱うことで、視覚運動制御タスクでも高精度な学習を実現した。",
+   "novelty": "微分可能シミュレーションと微分可能レンダリングを統合し、3Dラベルなしで動画から物理特性を推定し、そのまま視覚運動制御に活用するエンドツーエンドの枠組みを提供した点。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "arxiv:2104.15060",
+  "title": "DriveGAN: Towards a Controllable High-Quality Neural Simulation",
+  "year": 2021,
+  "citations": 166,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2104.15060",
+  "record": {
+   "summary": "未注釈の動画データから環境ダイナミクスを直接学習する高品質ニューラルシミュレータDriveGANを提案した。操舵、天候、物体配置などの制御入力を分離し、異なるアクションでの再シミュレーションを可能にした。完全微分可能であり、実世界データによる学習精度は従来手法を上回る。",
+   "novelty": "ニューラルシミュレータにおいて、教師なしで制御可能な入力成分を分離し、高品質な画像生成と勾配ベースの最適化の両方を実現した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2105.12244",
+  "title": "DiSECt: A Differentiable Simulation Engine for Autonomous Robotic Cutting",
+  "year": 2021,
+  "citations": 133,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2105.12244",
+  "record": {
+   "summary": "軟質材料の切断シミュレーションのための初の微分可能シミュレータDiSECtを提案した。FEMにSDFに基づく連続接触モデルと損傷モデルを組み込み、ひび割れ形成を表現した。勾配情報を利用し、パラメータ推定や制御最適化を効率的に行うことを示した。",
+   "novelty": "軟質材料の切断という複雑な物理現象に対して、微分可能シミュレーションを実現し、パラメータ同定と制御最適化を統合的に扱える枠組みを提供した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2204.07137",
+  "title": "Accelerated Policy Learning with Parallel Differentiable Simulation",
+  "year": 2022,
+  "citations": 207,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2204.07137",
+  "record": {
+   "summary": "複雑な接触ダイナミクスを伴う制御タスク向けに、高性能微分可能シミュレータと学習アルゴリズムSHACを提案した。局所解や勾配問題を解決し、多数の環境を並列実行可能にした。ヒューマノイド歩行などで従来の強化学習より大幅な効率向上を実現した。",
+   "novelty": "微分可能シミュレータの勾配情報を、非滑らか性のある複雑な接触ダイナミクスを持つ制御問題に実用的かつ効率的に応用するアルゴリズムと並列処理基盤を提示した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2202.00817",
+  "title": "Do Differentiable Simulators Give Better Policy Gradients?",
+  "year": 2022,
+  "citations": 185,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2202.00817",
+  "record": {
+   "summary": "微分可能シミュレータの一階勾配推定量と強化学習のゼロ次勾配推定量の性能を、バイアスと分散の観点から分析した。物理系の剛性や不連続性が一階推定量の効果を損なうことを示し、両者の利点を組み合わせたα次勾配推定量を提案した。",
+   "novelty": "微分可能シミュレーションの勾配推定量が物理系の特性によってどのように影響を受けるかを理論的に分析し、より頑健な混合勾配推定量を提案した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2203.14057",
+  "title": "FaceVerse: a Fine-grained and Detail-controllable 3D Face Morphable Model from a Hybrid Dataset",
+  "year": 2022,
+  "citations": 171,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2203.14057",
+  "record": {
+   "summary": "東アジアの顔データセットを用いた高精度な3Dニューラル顔モデルFaceVerseを提案した。基本形状と詳細情報を別モジュールで生成し、微分可能レンダリングによる単一画像フィッティングを実現した。従来の手法を上回る精度と細粒度の制御可能性を示した。",
+   "novelty": "粗い基本属性と細かい幾何・テクスチャ詳細を独立して変更可能な2段階構造を採用し、微分可能レンダリングと組み合わせて高精度な3D顔再構成と制御を可能にした点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2304.13348",
+  "title": "TextDeformer: Geometry Manipulation using Text Guidance",
+  "year": 2023,
+  "citations": 135,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2304.13348",
+  "record": {
+   "summary": "テキストプロンプトだけで三角形メッシュを変形させるTextDeformerを提案した。微分可能レンダリングとCLIP/DINOを用い、勾配ノイズを抑えるためにヤコビアン表現による滑らかな大域的変形を実現した。多視点での一貫性を確保し、体型変更や細粒度な詳細付与に成功した。",
+   "novelty": "微分可能レンダリングの勾配ノイズ問題に対し、ヤコビアン表現を用いて頂点とピクセルの大域的関係をモデル化し、滑らかでセマンティックに意味のあるメッシュ変形を可能にした点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2407.10648",
+  "title": "Learning vision-based agile flight via differentiable physics",
+  "year": 2024,
+  "citations": 149,
+  "source": "history",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2407.10648",
+  "record": {
+   "summary": "微分可能シミュレーションを用い、ドローンが複雑環境を高速で自律航行するエンドツーエンド制御ポリシーを学習した。単純な点質量モデルでの勾配逆伝播により状態推定なしでも動的障害物を回避し、森林環境で20m/sの高速飛行を実現した。低コストハードウェアでの実装とマルチエージェント協調も可能である。",
+   "novelty": "微分可能シミュレーションによる勾配最適化を視覚ベースの自律飛行に適用し、状態推定や通信なしで高速・堅牢なナビゲーションと自己組織化協調を実現した点。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "arxiv:2507.05198",
+  "title": "EmbodieDreamer: Advancing Real2Sim2Real Transfer for Policy Training via Embodied World Modeling",
+  "year": 2025,
+  "citations": 43,
+  "source": "recent",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2507.05198",
+  "record": {
+   "summary": "ロボットの政策学習におけるReal2Sim2Realのギャップを解消するEmbodieDreamerを提案した。微分可能物理モジュールで物理パラメータを最適化し、動画拡散モデルで視覚的ギャップを埋めた。実世界タスクでの成功率が29.17%向上し、パラメータ推定精度も改善した。",
+   "novelty": "微分可能シミュレーションを用いた物理パラメータ同定と、条件付き動画拡散モデルによる視覚的変換を組み合わせ、物理・視覚の両面からReal2Sim2Realギャップを同時に解消した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2502.19457",
+  "title": "Compression in 3D Gaussian Splatting: A Survey of Methods, Trends, and Future Directions",
+  "year": 2025,
+  "citations": 42,
+  "source": "recent",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2502.19457",
+  "record": {
+   "summary": "3D Gaussian Splatting (3DGS) の圧縮手法に関する包括的な調査論文である。3DGSのメモリ要件という課題に対し、既存圧縮手法を分類・評価し、忠実度や効率性を比較した。NeRFからの示唆や将来の方向性も提示し、リソース制約下での3DGS利用を支援する基盤知識を提供している。",
+   "novelty": "3DGSの圧縮手法を体系的に分類・比較し、レンダリング品質と計算効率のトレードオフを多角的に評価した初の包括的サーベイである点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2504.16693",
+  "title": "PIN-WM: Learning Physics-INformed World Models for Non-Prehensile Manipulation",
+  "year": 2025,
+  "citations": 36,
+  "source": "recent",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2504.16693",
+  "record": {
+   "summary": "非把持操作のためのPhysics-INformed World Model (PIN-WM) を提案した。微分可能シミュレーションとGaussian Splatting損失を用い、状態推定なしで視覚から剛体ダイナミクスを同定した。物理パラメータのランダム化によるDigital Cousins群体によりSim2Realギャップを解消し、実世界での堅牢な操作を実現した。",
+   "novelty": "微分可能シミュレーションとGaussian Splattingに基づく観測損失を組み合わせて状態推定なしでダイナミクス同定を行い、さらに物理awareなランダム化群体でSim2Real転送を強化した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2508.21065",
+  "title": "Learning on the Fly: Rapid Policy Adaptation via Differentiable Simulation",
+  "year": 2025,
+  "citations": 35,
+  "source": "recent",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2508.21065",
+  "record": {
+   "summary": "実世界での未知擾乱に対し、微分可能シミュレーション内で残差ダイナミクス学習とリアルタイム政策適応を統合するオンラインフレームワークを提案した。実データでモデルを継続的に精緻化し勾配逆伝播によりサンプル効率的な更新を行い、5秒以内の適応を実現した。クアッドロータ制御での検証により、Sim-to-Realギャップへのオンライン対応の有効性を示した。",
+   "novelty": "オフライン再学習や広範なドメインランダム化に頼らず、微分可能シミュレーション内で残差モデルをオンライン更新し勾配を用いて政策を即時適応させる点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2510.23571",
+  "title": "RobotArena ∞: Scalable Robot Benchmarking via Real-to-Sim Translation",
+  "year": 2025,
+  "citations": 35,
+  "source": "recent",
+  "step": "differentiable-simulation",
+  "url": "https://arxiv.org/abs/2510.23571",
+  "record": {
+   "summary": "実世界のロボット動画から2D-3D生成モデルと微分可能レンダリングを用いてシミュレーション環境を自動生成するベンチマークフレームワークRobotArena∞を提案した。生成されたデジタルツイン上でVLMスコアリングと人間評価を組み合わせて、スケーラブルで再現性の高いVLAポリシー評価を実現した。実世界テストの課題をシミュレーション変換とオンライン評価で解決し、ロボティクス一般化の評価基盤を提供した。",
+   "novelty": "実世界の動画から微分可能レンダリング等を用いてシミュレーション環境を自動生成し、人間評価を軽量な比較タスクに変換することでスケーラブルなVLA評価を実現した点。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2612.04361",
+  "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.04361",
+  "record": {
+   "summary": "外部トラッキングや事前マップに依存せず、オンボードLiDARと自己位置情報を用いて共有物体を中心にナビゲーションと協調制御を行う階層的フレームワークEgoCoを提案した。状況中心のプランナーでウェイポイントを選択し、運動学的整合性に基づく強化学習でスリップ補正を行い、低レベルコントローラでバランス維持を実現した。2台のヒューマノイドでの実証により、外部支援なしでの長尺物体搬送の有効性を示した。",
+   "novelty": "外部トラッキングや事前マップに依存せず、オンボードセンサと通信のみで共有物体を中心にナビゲーションと協調制御を統合した点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2612.04360",
+  "title": "AnyH: One Action-Chunking Policy for Any Execution Horizon",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.04360",
+  "record": {
+   "summary": "推論遅延やシーン変化に応じて実行ホライズンを動的に調整できるアクションチャンキングポリシーAnyHを提案した。ホライズンを明示的なランタイムコマンドとし、単一パスフローマップ生成により訓練外のホライズンでも滑らかに補間可能にした。シミュレーションと物理ロボットでの評価により、遅延下でも成功率を維持し、推論速度も向上させた。",
+   "novelty": "実行ホライズンを明示的なランタイムコマンドとし、単一パス生成で訓練外のホライズンでも滑らかに補間可能にした点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2612.04352",
+  "title": "Praxis-1: From Video Pretraining to Robot Control",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.04352",
+  "record": {
+   "summary": "27BパラメータのMoEビデオ基盤モデルを用いた視覚運動ポリシーPraxis-1を提案した。動画バックボーンとアクションエキスパートが共同で未来の動画とアクションをノイズ除去することで、予測された未来に基づいて行動を条件付けた。DROIDデータセットでファインチューニングし、NVIDIA RoboLab-120リーダーボードでトップスコアを記録した。",
+   "novelty": "動画バックボーンとアクションエキスパートが共同で未来の動画とアクションをノイズ除去し、予測された未来に基づいて行動を条件付ける双方向ノイズ除去アーキテクチャを採用した点。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "arxiv:2612.04350",
+  "title": "ActiveBench: Benchmarking Indoor Active Reconstruction in a World That Does Not Wait",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.04350",
+  "record": {
+   "summary": "現実的な制約（動的障害物、計算時間、回転コストなど）を考慮したアクティブ3D再構築のためのシミュレーションベンチマークActiveBenchと参照システムRAUMを提案した。RAUMはRGB-IMUのみを使用し、飛行中に計画を立てながら動作する初のシステムである。この厳格な設定で最も高いPSNRとシーンカバレッジを達成した。",
+   "novelty": "計算時間や回転コストなど現実的な制約を含んだ「待たない世界」でのアクティブ再構築ベンチマークと、RGB-IMUのみで飛行中に計画する参照システムRAUMを提示した点。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2612.04327",
+  "title": "Actor-Critic Neural Control Barrier Functions for Metric Temporal Logic Tasks",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.04327",
+  "record": {
+   "summary": "メトリック時間論理（MTL）の制約下でのロボットの安全性と制御を目的とした、アクター・クリティック型ニューラル制御障壁関数（AC-CBF）フレームワークを提案した。この手法はデータからフィードバックポリシーとニューラルCBF証明書を同時に学習し、「有界Until」演算子を用いた時間制約付きのタスクを満たす。シミュレーションによるナビゲーションタスクで、障害物回避しつつ時間制約付き目標到達を達成できることを示した。",
+   "novelty": "メトリック時間論理の「有界Until」演算子の再帰性を利用し、ニューラル障壁クリティックとアクターを同時に学習するAC-CBFフレームワークを提案した点。",
+   "importance": 3
+  }
+ }
+]

@@ -1,0 +1,412 @@
+[
+ {
+  "id": "s2:1c40031955147ed549b01c5d2503992a022af69b",
+  "title": "Exercise Is Associated with Reduced Risk for Incident Dementia among Persons 65 Years of Age and Older",
+  "year": 2006,
+  "citations": 1527,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/1c40031955147ed549b01c5d2503992a022af69b",
+  "skipped": "老年の認知機能と運動の関連に関する医学研究であり、ロボティクスやセンサー・ハードウェアとは無関係"
+ },
+ {
+  "id": "s2:b29f6a3ae126dab739dd27160bf8d0248b77a071",
+  "title": "Soft robotics: Biological inspiration, state of the art, and future research",
+  "year": 2008,
+  "citations": 1560,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/b29f6a3ae126dab739dd27160bf8d0248b77a071",
+  "record": {
+   "summary": "従来型の剛性ロボット manipulator は非構造環境での操作に限界がある。生物(オクトパス腕や象の鼻)の筋水静力学構造からインスピレーションを受け、冗 degrees of freedom を持つソフトロボティクスを提案・ surveyed している。設計・モデル化・作製・制御の課題を整理し、デリケートなタスクへの応用可能性を示した。",
+   "novelty": "生物 inspiration と soft structure の概念をロボティクス分野に導入し、剛性 manipulator の限界を克服する方向性を定義したレビューとして先駆的である。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "s2:a2dda10afd7d2e443dbacc2e1f7f7606da34493a",
+  "title": "Objectively measured physical capability levels and mortality: systematic review and meta-analysis",
+  "year": 2010,
+  "citations": 1112,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/a2dda10afd7d2e443dbacc2e1f7f7606da34493a",
+  "skipped": "物理能力(握力・歩行速度等)と死亡率の関連に関する医学研究であり、ロボティクスやハンド・触覚とは無関係"
+ },
+ {
+  "id": "s2:209ab82d6c4bd82fc9b4d8c2864a006c7c9e77cf",
+  "title": "Cell Biology of Ischemia/Reperfusion Injury",
+  "year": 2012,
+  "citations": 2063,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/209ab82d6c4bd82fc9b4d8c2864a006c7c9e77cf",
+  "skipped": "虚血・再灌注损伤のメカニズムに関する医学研究であり、ロボティクスやハンド・触覚とは無関係"
+ },
+ {
+  "id": "s2:724623990e4404cd78f3373ba408a7990bcb1bb4",
+  "title": "Ultrathin and lightweight organic solar cells with high flexibility",
+  "year": 2012,
+  "citations": 1604,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/724623990e4404cd78f3373ba408a7990bcb1bb4",
+  "skipped": "超薄・軽量で高柔軟性 Organic solar cells の研究であり、ロボティクスやハンド・触覚とは無関係"
+ },
+ {
+  "id": "s2:7d2c095ea6dbab250f336e92499498ce952bf9ba",
+  "title": "25th Anniversary Article: A Soft Future: From Robots and Sensor Skin to Energy Harvesters",
+  "year": 2013,
+  "citations": 810,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/7d2c095ea6dbab250f336e92499498ce952bf9ba",
+  "record": {
+   "summary": "ソフトなロボット、電子皮肤、エネルギーハーベスターの研究を総括するレビュー。多自由度の作動機構や3D空間での複雑な滑らかな動きを実現するソフトなアクチュエータ、動物の目 Inspired の视觉传感器、自己清洁・自愈機能、dielectric elastomers による soft energy harvesting を介绍する。",
+   "novelty": "硬いロボットから soft robots・sensor skin・soft energy harvesters への paradigm shift を総括し、材料の弾性与柔軟性でロボティクスと sensor の新可能性を示す。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:0686645a028567f6221ea6bfd54ae96a8f56145c",
+  "title": "Electromyography data for non-invasive naturally-controlled robotic hand prostheses",
+  "year": 2014,
+  "citations": 1017,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/0686645a028567f6221ea6bfd54ae96a8f56145c",
+  "record": {
+   "summary": "非侵襲的な自然制御可能なロボット義手prostheses の開発を目的に、表面筋電図(EMG)、hand kinematics、hand forces の関係を研究する benchmark database を提供。real-life conditions で similar な data を验证し、state-of-the-art signal features と machine-learning algorithms で different hand tasks の recognition が possible であることを示す。",
+   "novelty": "worldwide research groups が movement recognition と force control algorithms を develop・test できる benchmark scientific database を提供し、myoelectric prostheses の limited control capabilities と unnatural control の gap を close する。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:abd1be4fd67cde8756e88c60bc0fa29d7d8ed312",
+  "title": "A chameleon-inspired stretchable electronic skin with interactive colour changing controlled by tactile sensing",
+  "year": 2015,
+  "citations": 815,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/abd1be4fd67cde8756e88c60bc0fa29d7d8ed312",
+  "record": {
+   "summary": "カメレオン Inspired の stretchable electronic skin(e-skin) を開発し、applied pressure と its duration で color を control できる interactive color changing を実現。stretchable・highly tunable resistive pressure sensor と fully stretchable organic electrochromic device の integration で tactile-sensing control の e-skin を demonstrate する。",
+   "novelty": "stretchability・color-changing・tactile sensing の complex integration を all-solution processed で実現し、applied pressure で color を control できる interactive wearable devices・artificial prosthetics・smart robots の applications を示す。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:ed7b0fc6ea8c56ef49070e79791d5fb032f5ecfd",
+  "title": "Ultraflexible organic photonic skin",
+  "year": 2016,
+  "citations": 941,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/ed7b0fc6ea8c56ef49070e79791d5fb032f5ecfd",
+  "record": {
+   "summary": "ultraflexible・conformable な three-color・highly efficient polymer light-emitting diodes(PLEDs) と organic photodetectors(OPDs) で optoelectronic skins(oe-skins) を realize する。total thickness は only 3 μm で human skin の epidermal layer より one order of magnitude thinner。green と red PLEDs と OPDs の integration で ultraflexible reflective pulse oximeter を fabricate し、finger に laminated した device が blood の oxygen concentration を unobtrusively measure する。",
+   "novelty": "PLEDs と OPDs の integration で sensing と displays の multiple electronic functionalities を human skin の surface に introduce する oe-skin を realize し、3 μm の total thickness で epidermal layer より thinner な ultraflexible device を achieve する。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:209a2428749696b5e42a7cddde77494cf824e4fe",
+  "title": "GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force",
+  "year": 2017,
+  "citations": 1655,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/209a2428749696b5e42a7cddde77494cf824e4fe",
+  "record": {
+   "summary": "vision-based optical tactile sensor の GelSight を開発し、soft elastomer の contact surface で geometry を very high spatial resolution で measure する。deformation から shape・force・slip を infer できる sensing principle と sensor design を introduce する。material perception・recognition・in-hand localization など multiple robotic tasks に successful に assist する performance を experimental evaluation で show する。",
+   "novelty": "traditional tactile sensors が contact force を measure するのに対し、GelSight は geometry を very high spatial resolution で measure する vision-based optical tactile sensor で、deformation から shape・force・slip を infer できる sensing principle を achieve する。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "s2:725da90c18240f6502452d5b4e966f1af2a88995",
+  "title": "Ultrastretchable, transparent triboelectric nanogenerator as electronic skin for biomechanical energy harvesting and tactile sensing",
+  "year": 2017,
+  "citations": 1127,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/725da90c18240f6502452d5b4e966f1af2a88995",
+  "record": {
+   "summary": "elastomer と ionic hydrogel を hybridize した soft skin-like triboelectric nanogenerator(STENG) で biomechanical energy harvesting と tactile sensing を enable する。ultrahigh stretchability(uniaxial strain, 1160%) と transparency(average transmittance, 96.2%) を simultaneously achieve する energy-harvesting device を realize する。STENG は pressure-sensitive で artificial electronic skin の touch/pressure perception に application できる。",
+   "novelty": "elastomer と ionic hydrogel を hybridize した electrification layer と electrode で ultrahigh stretchability(1160%) と transparency(96.2%) を simultaneously achieve する energy-harvesting device を realize し、pressure-sensitive な artificial electronic skin の touch/pressure perception に application できる STENG を achieve する。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:2219a56681200f0e8b02b6327d18a2f32cb7c1d5",
+  "title": "Skin-inspired highly stretchable and conformable matrix networks for multifunctional sensing",
+  "year": 2018,
+  "citations": 1299,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/2219a56681200f0e8b02b6327d18a2f32cb7c1d5",
+  "record": {
+   "summary": "skin-inspired highly stretchable and conformable matrix network(SCMN) で temperature・strain・humidity・light・magnetic field・pressure・proximity の simultaneous multi-stimulus sensing を achieve する e-skin を realize する。structured polyimide network に specific expandable sensor units を integrated した 3D integration scheme で adjustable sensing range と large-area expandability を fulfill する。SCMN は humanoid robotics・new prosthetics・human-machine interfaces・health-monitoring technologies の broader applications を provide する。",
+   "novelty": "traditional e-skin が single stimulus の detection に limited で、SCMN は stretchable and conformable matrix network で simultaneous multi-stimulus sensing を achieve する expandable sensor units を realize する。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:4ddb3bc8533d87d6e24d0b6ac4f062544c6ee383",
+  "title": "A hierarchically patterned, bioinspired e-skin able to detect the direction of applied pressure for robotics",
+  "year": 2018,
+  "citations": 874,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/4ddb3bc8533d87d6e24d0b6ac4f062544c6ee383",
+  "record": {
+   "summary": "skin-inspired highly stretchable and conformable matrix network(SCMN) で temperature・strain・humidity・light・magnetic field・pressure・proximity の simultaneous multi-stimulus sensing を achieve する e-skin を realize する。structured polyimide network に specific expandable sensor units を integrated した 3D integration scheme で adjustable sensing range と large-area expandability を fulfill する。SCMN は humanoid robotics・new prosthetics・human-machine interfaces・health-monitoring technologies の broader applications を provide する。",
+   "novelty": "traditional e-skin が single stimulus の detection に limited で、SCMN は stretchable and conformable matrix network で simultaneous multi-stimulus sensing を achieve する expandable sensor units を realize する。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:55c9923a3a5bae83dd61f4e31ca5d41fc5e5248f",
+  "title": "Electronic Skin: Recent Progress and Future Prospects for Skin‐Attachable Devices for Health Monitoring, Robotics, and Prosthetics",
+  "year": 2019,
+  "citations": 1526,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/55c9923a3a5bae83dd61f4e31ca5d41fc5e5248f",
+  "record": {
+   "summary": "electronic skin(e-skin) research の recent progress を broadly review する。skin-attachable electronics・robotics・prosthetics の three main applications に focus する。stretchability と self-healing properties の materials・tactile sensing capability・large-area integration on 3D surfaces・neuromorphic signal processing・neural interfacing electrodes の topics を discuss する。",
+   "novelty": "traditional review が single application の domain に limited で、この review は skin-attachable electronics・robotics・prosthetics の three main applications を cover する broad scope を realize する。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:fee1e72a23203f00943db68ba9c0e444e12097aa",
+  "title": "Trends and challenges in robot manipulation",
+  "year": 2019,
+  "citations": 1125,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/fee1e72a23203f00943db68ba9c0e444e12097aa",
+  "record": {
+   "summary": "robot manipulation の progress を review する。simple pinching grippers から robots that identify・select・manipulate objects from random collection への development を trace する。computer vision・computer processing capabilities・tactile materials の advances が further developments を enable する。",
+   "novelty": "traditional review が specific manipulation task の domain に limited で、この review は dexterous hands・sense of touch・feedback from eyes and muscles の full human capability を emulate する broad scope を realize する。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "s2:e31e5667244df47cec48f95d8d433e9fb4b514a7",
+  "title": "Evidence of the COVID-19 Virus Targeting the CNS: Tissue Distribution, Host–Virus Interaction, and Proposed Neurotropic Mechanisms",
+  "year": 2020,
+  "citations": 2041,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/e31e5667244df47cec48f95d8d433e9fb4b514a7",
+  "skipped": "ロボティクス・センサー・ハードウェアとは無関係なウイルス学・神経科学の論文。"
+ },
+ {
+  "id": "s2:81fee6fcac7370653d0e768380e95b66c67813ad",
+  "title": "Evidence that Vitamin D Supplementation Could Reduce Risk of Influenza and COVID-19 Infections and Deaths",
+  "year": 2020,
+  "citations": 1808,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/81fee6fcac7370653d0e768380e95b66c67813ad",
+  "skipped": "ビタミンDと感染リスクの医学論文。ロボティクス・センサー・ハードウェアとは無関係。"
+ },
+ {
+  "id": "arxiv:2005.14679",
+  "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor With Application to In-Hand Manipulation",
+  "year": 2020,
+  "citations": 877,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://arxiv.org/abs/2005.14679",
+  "record": {
+   "summary": "ロボティクスのインハンドマニピュレーションは、接触力の正確なセンシングが未解決の課題として残っている。安価・小型・高分解能の触覚センサーDIGITを多指ロボットハンドに実装可能にする形で開発し、深層学習モデルベース制御器でガラスマーブルのインハンド操作を実証した。設計はオープンソースで公開された。",
+   "novelty": "従来の視覚ベース触覚センサーより小型化・低コスト・反復可能な製造プロセス・高信頼性を実現し、多指ハンドへの実装を可能にした点が新しい。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "s2:0d7161b73995c382fc59137bb4cc119bac88592b",
+  "title": "A breathable, biodegradable, antibacterial, and self-powered electronic skin based on all-nanofiber triboelectric nanogenerators",
+  "year": 2020,
+  "citations": 790,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/0d7161b73995c382fc59137bb4cc119bac88592b",
+  "record": {
+   "summary": "電子皮肤(e-skin)の快適性・環境への配慮・抗菌活性が従来研究で十分に考虑されていない。全ナノファイバー摩擦電ナノジェネレーターベースの breathable・生分解性・抗菌性 e-skin を開発し、全身生理信号と关节运动のリアルタイム自己供电监测を実証した。",
+   "novelty": "高感度・安定性の e-skin は既知だが、快適性・生分解性・抗菌活性を統合したマルチ機能 e-skin の設計は未探索だった点为新。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2402.10329",
+  "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+  "year": 2024,
+  "citations": 943,
+  "source": "history",
+  "step": "hands-touch",
+  "url": "https://arxiv.org/abs/2402.10329",
+  "record": {
+   "summary": "ロボットマニピュレーションのデータ収集と政策学習において、実世界(human demonstrations)からの直接スキル転移が課題として残っていた。手持グリッパと carefully designed interface で portable・low-cost・information-rich な data collection を実現し、zero-shot generalizable な dynamic・bimanual・precise・long-horizon behaviors を可能にした。",
+   "novelty": "既存の robot teaching 手法は in-the-wild robots を必要としていたが、UMI は in-the-wild human demonstrations から直接 transfer 可能な hardware-agnostic policies を実現した点为新。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2502.05485",
+  "title": "HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation",
+  "year": 2025,
+  "citations": 195,
+  "source": "recent",
+  "step": "hands-touch",
+  "url": "https://arxiv.org/abs/2502.05485",
+  "record": {
+   "summary": "ロボティクスの open-world generalization は vision/language の foundation models と比較して未達で、robotic data の不足が根本課題だった。Hierarchical VLA model で high-level VLM を coarse 2D path prediction に finetune し、low-level 3D-aware control policy に guidance する設計により off-domain data の利用を改善した。",
+   "novelty": "既存の monolithic VLA は directly finetune VLMs to predict actions だった点に対し、hierarchical design で high-level と low-level を separate し domain gap transfer を可能にした点为新。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "s2:d53c065acc5f869fe97d918aa9f7888ca1d9eef6",
+  "title": "A natural biomimetic prosthetic hand with neuromorphic tactile sensing for precise and compliant grasping",
+  "year": 2025,
+  "citations": 121,
+  "source": "recent",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/d53c065acc5f869fe97d918aa9f7888ca1d9eef6",
+  "record": {
+   "summary": "Human hand の hybrid structure(soft + rigid) と skin mechanoreceptors による precise・dynamic manipulation を replicate する試みは、true biomimetic hybrid robotic hand with tactile sensing に到達していない課題だった。Soft robotic joints と rigid endoskeleton で構成された natural prosthetic hand に、human physiology inspired な three independent neuromorphic tactile sensing layers を追加し、compliantly grasp numerous everyday objects while differentiating them with 99.69% average classification accuracy を実現した。",
+   "novelty": "既存の soft robotic fingers と rigid prosthetic fingers は単独で texture discrimination task で低精度だった点に対し、hybrid design + multilayered tactile sensing で 98.38% accuracy を achieved した点为新。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2510.21571",
+  "title": "Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos",
+  "year": 2025,
+  "citations": 113,
+  "source": "recent",
+  "step": "hands-touch",
+  "url": "https://arxiv.org/abs/2510.21571",
+  "record": {
+   "summary": "Robot manipulation の VLA model には robot data の不足が課題で、unscripted real-life video recordings of human hand activities を pretraining に利用する手法提出了。Fully-automated holistic human activity analysis で arbitrary human hand videos を atomic-level segments・language descriptions・framewise 3D motion に transform し、1M episodes・26M frames の hand-VLA training dataset を created。",
+   "novelty": "既存の robot data は limited coverage だった点に対し、in-the-wild egocentric human videos を fully aligned な data format に transformed で vastly exceeding coverage を achieved した点为新。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2503.06669",
+  "title": "AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+  "year": 2025,
+  "citations": 621,
+  "source": "recent",
+  "step": "hands-touch",
+  "url": "https://arxiv.org/abs/2503.06669",
+  "record": {
+   "summary": "Generalized robotic manipulation には robot data の不足が課題で、AgiBot World という 1M+ trajectories・217 tasks・5 deployment scenarios の large-scale platform を introduced。Standardized collection pipeline with human-in-the-loop verification で high-quality diverse data を guarantee し、grippers から dexterous hands と visuo-tactile sensors に extensible な platform を achieved。",
+   "novelty": "既存の robot datasets は limited scale だった点に対し、order-of-magnitude increase in data scale + extensibility from grippers to dexterous hands and visuo-tactile sensors を realized した点为新。",
+   "importance": 5
+  }
+ },
+ {
+  "id": "s2:b5be733e27621f6ccbba98cea96418d9a1c100f5",
+  "title": "Triboelectric tactile sensor for pressure and temperature sensing in high-temperature applications",
+  "year": 2025,
+  "citations": 341,
+  "source": "recent",
+  "step": "hands-touch",
+  "url": "https://www.semanticscholar.org/paper/b5be733e27621f6ccbba98cea96418d9a1c100f5",
+  "record": {
+   "summary": "既存の触覚センサーは高温環境での感知が困難で、triboelectric nanogenerator technology と asymmetric structure で dual signals を independently output する multimodal triboelectric sensor を developed。200°C working temperature・94% object recognition rate・rapid response を achieved し、human skin の high-temperature sensing upper limit (60°C) を exceeded した点为新。",
+   "novelty": "既存の触覚センサーは高温対応不可だった点に対し、heat-resistant materials と asymmetric structure で 200°C まで stable に working する self-powered multimodal sensing を realized した点为新。",
+   "importance": 3
+  }
+ },
+ {
+  "id": "arxiv:2501.02116",
+  "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning",
+  "year": 2025,
+  "citations": 189,
+  "source": "recent",
+  "step": "hands-touch",
+  "url": "https://arxiv.org/abs/2501.02116",
+  "record": {
+   "summary": "Humanoid robots の loco-manipulation capabilities は model-based と learning-based で separately に progressed した点で、3 decades の model-based methods (contact planning, motion planning, whole-body control) を review し、reinforcement/imitation learning の emerging methods を examined。Foundation models と humanoid embodiments の integration と whole-body tactile feedback の emerging role を assessed し、robustness・computational efficiency・versatility・generalizability の perspectives から model-based と learning-based paradigms を compare した点为新。",
+   "novelty": "既存の surveys は locomotion と manipulation を separate に treated だった点に対し、unified loco-manipulation の state-of-the-art を comprehensive に overview し、tactile sensing の emerging role を highlight した点为新。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2612.06259",
+  "title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.06259",
+  "record": {
+   "summary": "Robot design は complex mechanics と control の expertise に reliance した slow cycles で aligned design と behavior を find する点で、L2D は prompt と starting robot を optimized design と controller と manufacturable parts に transform する training-free co-design framework を presented。15 tasks across five robot families で demonstrated し、2 tasks を real hardware で executed した点为新。",
+   "novelty": "既存の robot design は manual prototyping cycles に reliance だった点に対し、language prompt から simulation-based optimization と 3D printing と hardware deployment の training-free path を realized した点为新。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2612.06185",
+  "title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.06185",
+  "record": {
+   "summary": "Cross-embodiment learning は different action spaces と motion patterns の differences で shared representations を learn する点で challenge した点为新。WAX は task-space motion と dynamics learning を visual context に grounded した world-action model を presented し、staged training で shared end-effector motion を first learn した点为新。10,000 hours の human data と 250 hours の robot data で trained し、diverse benchmarks で evaluated した点为新。",
+   "novelty": "既存の cross-embodiment learning は action space differences に direct に confronted だった点に対し、staged training で shared task-space motion を first grounded した point が new。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2612.06159",
+  "title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.06159",
+  "record": {
+   "summary": "Humanoid robots の autonomous な whole-body motion control は preplanned trajectories と teleoperation に reliance した点で challenge した点为新。RoboMo は text と music から semantic information を extract した modality-specific representations で latent-space conditional diffusion model を guided する framework を presented した点为新。Differentiable robot world model で tracking errors を backpropagate した point が new。",
+   "novelty": "既存の humanoid motion control は kinematic plausibility に only reliance だった点に対し、differentiable world model で dynamics を backpropagate した point が new。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2612.06076",
+  "title": "Exploration through Splicing",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.06076",
+  "record": {
+   "summary": "Generative robot policies は demonstrations に fit した点で sampled paths が shown paths に close だった点で challenge した点为新。Splicing は sampled paths を cut と join する training-free operator で new paths を generated した point が new。Small algebra で executable な joined paths を maintained した point が new。",
+   "novelty": "既存の generative robot policies は demonstrations に only reliance だった点に対し、splicing で model が never sampled した new paths を generated した point が new。",
+   "importance": 4
+  }
+ },
+ {
+  "id": "arxiv:2612.06050",
+  "title": "Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion",
+  "year": 2026,
+  "citations": 0,
+  "source": "new",
+  "step": "new",
+  "url": "https://arxiv.org/abs/2612.06050",
+  "record": {
+   "summary": "Robot の camera extrinsics は metric frame で reconstructions を express した point で challenge した点为新。MEMS-HEC は routine motion から short segments を pool した relative-pose graph で calibration を performed した point が new。Semidefinite relaxation と exact convex program で rotations と translations を estimated した point が new。",
+   "novelty": "既存の hand-eye calibration は single-scale に only reliance だった点に対し、multi-eye multi-scale pooling で better accuracy を achieved した point が new。",
+   "importance": 4
+  }
+ }
+]

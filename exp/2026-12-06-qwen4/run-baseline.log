@@ -1,0 +1,35 @@
+[backend] qwen4 を使います(http://127.0.0.1:8081/v1)
+[robotics-trends] 1: next_paper {}
+[robotics-trends] 2: skip_paper {"reason": "老年の認知機能と運動の関連に関する医学研究であり、ロボティクスやセンサー・ハードウェアとは無関係"}
+[robotics-trends] 3: record_paper {"summary": "従来型の剛性ロボット manipulator は非構造環境での操作に限界がある。生物(オクトパス腕や象の鼻)の筋水静力学構造からインスピレーションを受け、冗 degrees of freedom を持つソフトロボテ
+[robotics-trends] 4: skip_paper {"reason": "物理能力(握力・歩行速度等)と死亡率の関連に関する医学研究であり、ロボティクスやハンド・触覚とは無関係"}
+[robotics-trends] 5: skip_paper {"reason": "虚血・再灌注损伤のメカニズムに関する医学研究であり、ロボティクスやハンド・触覚とは無関係"}
+[robotics-trends] 6: skip_paper {"reason": "超薄・軽量で高柔軟性 Organic solar cells の研究であり、ロボティクスやハンド・触覚とは無関係"}
+[robotics-trends] 7: record_paper {"summary": "ソフトなロボット、電子皮肤、エネルギーハーベスターの研究を総括するレビュー。多自由度の作動機構や3D空間での複雑な滑らかな動きを実現するソフトなアクチュエータ、動物の目 Inspired の视觉传感器、自己清洁・自
+[robotics-trends] 8: record_paper {"summary": "非侵襲的な自然制御可能なロボット義手prostheses の開発を目的に、表面筋電図(EMG)、hand kinematics、hand forces の関係を研究する benchmark database を提供
+[robotics-trends] 9: record_paper {"summary": "カメレオン Inspired の stretchable electronic skin(e-skin) を開発し、applied pressure と its duration で color を control
+[robotics-trends] 10: record_paper {"summary": "ultraflexible・conformable な three-color・highly efficient polymer light-emitting diodes(PLEDs) と organic pho
+[robotics-trends] 11: record_paper {"summary": "vision-based optical tactile sensor の GelSight を開発し、soft elastomer の contact surface で geometry を very high
+[robotics-trends] 12: record_paper {"summary": "elastomer と ionic hydrogel を hybridize した soft skin-like triboelectric nanogenerator(STENG) で biomechanical
+[robotics-trends] 13: record_paper {"summary": "skin-inspired highly stretchable and conformable matrix network(SCMN) で temperature・strain・humidity・light・m
+[robotics-trends] 14: record_paper {"summary": "skin-inspired highly stretchable and conformable matrix network(SCMN) で temperature・strain・humidity・light・m
+[robotics-trends] 15: record_paper {"summary": "electronic skin(e-skin) research の recent progress を broadly review する。skin-attachable electronics・robotics
+[robotics-trends] 16: record_paper {"summary": "robot manipulation の progress を review する。simple pinching grippers から robots that identify・select・manipulat
+[robotics-trends] 17: skip_paper {"reason": "ロボティクス・センサー・ハードウェアとは無関係なウイルス学・神経科学の論文。"}
+[robotics-trends] 18: skip_paper {"reason": "ビタミンDと感染リスクの医学論文。ロボティクス・センサー・ハードウェアとは無関係。"}
+[robotics-trends] 19: record_paper {"summary": "ロボティクスのインハンドマニピュレーションは、接触力の正確なセンシングが未解決の課題として残っている。安価・小型・高分解能の触覚センサーDIGITを多指ロボットハンドに実装可能にする形で開発し、深層学習モデルベース
+[robotics-trends] 20: record_paper {"summary": "電子皮肤(e-skin)の快適性・環境への配慮・抗菌活性が従来研究で十分に考虑されていない。全ナノファイバー摩擦電ナノジェネレーターベースの breathable・生分解性・抗菌性 e-skin を開発し、全身生理
+[robotics-trends] 21: record_paper {"summary": "ロボットマニピュレーションのデータ収集と政策学習において、実世界(human demonstrations)からの直接スキル転移が課題として残っていた。手持グリッパと carefully designed inte
+[robotics-trends] 22: record_paper {"summary": "ロボティクスの open-world generalization は vision/language の foundation models と比較して未達で、robotic data の不足が根本課題だった。H
+[robotics-trends] 23: record_paper {"summary": "Human hand の hybrid structure(soft + rigid) と skin mechanoreceptors による precise・dynamic manipulation を repl
+[robotics-trends] 24: record_paper {"summary": "Robot manipulation の VLA model には robot data の不足が課題で、unscripted real-life video recordings of human hand ac
+[robotics-trends] 25: record_paper {"summary": "Generalized robotic manipulation には robot data の不足が課題で、AgiBot World という 1M+ trajectories・217 tasks・5 deploy
+[robotics-trends] 26: record_paper {"summary": "既存の触覚センサーは高温環境での感知が困難で、triboelectric nanogenerator technology と asymmetric structure で dual signals を indep
+[robotics-trends] 27: record_paper {"summary": "Humanoid robots の loco-manipulation capabilities は model-based と learning-based で separately に progressed し
+[robotics-trends] 28: record_paper {"summary": "Robot design は complex mechanics と control の expertise に reliance した slow cycles で aligned design と behavio
+[robotics-trends] 29: record_paper {"summary": "Cross-embodiment learning は different action spaces と motion patterns の differences で shared representation
+[robotics-trends] 30: record_paper {"summary": "Humanoid robots の autonomous な whole-body motion control は preplanned trajectories と teleoperation に relian
+[robotics-trends] 31: record_paper {"summary": "Generative robot policies は demonstrations に fit した点で sampled paths が shown paths に close だった点で challenge し
+[robotics-trends] 32: record_paper {"summary": "Robot の camera extrinsics は metric frame で reconstructions を express した point で challenge した点为新。MEMS-HEC は 
+[robotics-trends] 33: finish {"summary": "今日の担当: センサー・ハードウェア(分野全体の新着)。25本の論文を記録し、6本をスキップしました。"}
+[robotics-trends] done: 今日の担当: センサー・ハードウェア(分野全体の新着)。25本の論文を記録し、6本をスキップしました。

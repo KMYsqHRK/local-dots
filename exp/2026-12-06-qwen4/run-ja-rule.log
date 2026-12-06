@@ -1,0 +1,35 @@
+[backend] qwen4 を使います(http://127.0.0.1:8081/v1)
+[robotics-trends] 1: next_paper {}
+[robotics-trends] 2: skip_paper {"reason": "老年の認知機能と運動の関連に関する医学研究であり、ロボティクスやその基礎とは無関係。"}
+[robotics-trends] 3: record_paper {"summary": "硬い構造的传统ロボットは非構造環境での操作に限界がある。生物(オクトパスの腕や象の鼻など)からインスピレーションを受けた柔軟な構造のソフトロボティクスについて、設計・モデル化・制作・制御の現状と課題を整理している。
+[robotics-trends] 4: skip_paper {"reason": "握力や歩行速度などの物理能力と死亡率の関連に関する医学研究であり、ロボティクスとは無関係。"}
+[robotics-trends] 5: skip_paper {"reason": "虚血・再灌注損傷の細胞生物学に関する医学論文であり、ロボティクスとは無関係。"}
+[robotics-trends] 6: record_paper {"summary": "2μm未満の厚みの塑料基板上に作られた有機太陽電池で、玻璃基板と同等の変換効率を保持しつつ、極端な機械变形にも耐える。従来技術の太陽電池より10倍以上薄く・軽く・柔軟であり、電子皮肤や布への応用が期待される。", 
+[robotics-trends] 7: record_paper {"summary": "ソフトな形態のロボット、電子皮肤、エネルギーハーベスターについて総覧的に介绍する。多自由度の駆動機構による3次元空間での複雑な滑らかな動き、动物の目 inspired の视觉传感器、自己清洁・自愈機能、dielec
+[robotics-trends] 8: record_paper {"summary": "表面電筋電図(EMG)と手運動学・手力の間関係を研究するための benchmark データセットを公開した。非侵襲的に自然制御可能なロボットハンドプロセシスの開発为目标とし、実生活条件下のデータにsimilar な
+[robotics-trends] 9: record_paper {"summary": "カメレオンの skin color changing capability を模倣した伸縮可能な電子皮肤(e-skin)を開発した。applied pressure と duration の variation で
+[robotics-trends] 10: record_paper {"summary": "human skin の表面に optoelectronic sensing と display を導入する oe-skin を開発した。3 μm の total thickness で human epiderm
+[robotics-trends] 11: record_paper {"summary": "robot の触覚 sensing に従来の contact force measurement ではなく、soft elastomer の deformation を high spatial resolutio
+[robotics-trends] 12: record_paper {"summary": "elastomer と ionic hydrogel を hybridize した soft skin-like な triboelectric nanogenerator STENG を開発し、biomechan
+[robotics-trends] 13: record_paper {"summary": "human somatosensory system を mimic する mechanosensation electronics に multiple stimuli の simultaneous detect
+[robotics-trends] 14: record_paper {"summary": "robotic applications の dexterous manipulation で normal と shear forces の real-time measurement が crucial で s
+[robotics-trends] 15: record_paper {"summary": "e-skin research の recent progress を broadly reviewed で skin-attachable electronics・robotics・prosthetics の3 
+[robotics-trends] 16: record_paper {"summary": "robot manipulation の progress を reviewed で humans の dexterous hands と sense of touch と feedback from eyes と
+[robotics-trends] 17: skip_paper {"reason": "ロボティクス・センサー・ハードウェア・手・触覚と無関係。CNS の virus targeting と neurotropic mechanism と neurological tissue の damage を i
+[robotics-trends] 18: skip_paper {"reason": "ロボティクス・センサー・ハードウェア・手・触覚と無関係。Vitamin D の supplementation が influenza と COVID-19 の infection risk を reduced した
+[robotics-trends] 19: record_paper {"summary": "ロボティクスの in-hand manipulation は contact force の precise sensing が difficult で limited した challenge。DIGIT は v
+[robotics-trends] 20: record_paper {"summary": "electronic skin は human sensing の comprehensive functions を mimicking して human-machine interaction と artifi
+[robotics-trends] 21: record_paper {"summary": "robot manipulation の in-the-wild human demonstration から deployable robot policy への direct skill transfer が 
+[robotics-trends] 22: record_paper {"summary": "robotics の open-world generalization が vision と language に achieved されたが similar level が robotics に yet to 
+[robotics-trends] 23: record_paper {"summary": "human hand の hybrid structure が soft と rigid anatomy を combining して strength と compliance を providing して ve
+[robotics-trends] 24: record_paper {"summary": "robotic manipulation VLA model が pretraining using a large corpus of unscripted real-life video recordings 
+[robotics-trends] 25: record_paper {"summary": "scalable robot data が real-world challenges を addressing して generalized robotic manipulation を making。AgiBo
+[robotics-trends] 26: record_paper {"summary": "existing tactile sensors が high-temperature environments と struggling して multimodal tactile recognition を r
+[robotics-trends] 27: record_paper {"summary": "humanoid robots が unified locomotion and manipulation を performing する potential を holding して capabilities が
+[robotics-trends] 28: record_paper {"summary": "robot design が slow cycles を making。L2D が prompt と starting robot を optimized design と controller に turning
+[robotics-trends] 29: record_paper {"summary": "cross-embodiment learning が embodiment differences を making。WAX が shared action representations を grounding
+[robotics-trends] 30: record_paper {"summary": "humanoid robot が autonomous motion を needing。RoboMo が differentiable world model と motion tracking を using。
+[robotics-trends] 31: record_paper {"summary": "robot policy が demonstration paths を sampling。splicing が sampled paths を cutting と joining。VLA・world model・
+[robotics-trends] 32: record_paper {"summary": "robot が camera extrinsics を needing。feed-forward reconstruction と routine motion から calibration。SDP と conve
+[robotics-trends] 33: finish {"summary": "今日の担当: センサー・ハードウェア。26本の論文を記録し、5本をスキップしました。"}
+[robotics-trends] done: 今日の担当: センサー・ハードウェア。26本の論文を記録し、5本をスキップしました。
