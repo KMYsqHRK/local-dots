@@ -51,16 +51,44 @@ class Backend:
         with self.log_path.open("ab") as out:
             proc = subprocess.Popen(_resolve(self.cfg.start_cmd), stdout=out, stderr=subprocess.STDOUT)
         self.started_here = True
-        deadline = time.monotonic() + self.cfg.startup_timeout_s
-        while time.monotonic() < deadline:
+        try:
+            self._wait_ready(proc)
+        except BaseException:
+            # 起動しきれなかったサーバーを残すと、VRAM を握ったまま次の回の起動を邪魔する
+            if proc.poll() is None:
+                proc.terminate()
+            self.release()
+            raise
+
+    def _wait_ready(self, proc: subprocess.Popen) -> None:
+        # 初回はエンジンとモデルのダウンロードや検証で長くかかる。strata がログに書き続けている間は
+        # 進んでいるとみなし、startup_timeout_s は「ログが止まってからの時間」として数える。
+        started = last_progress = time.monotonic()
+        last_size = self._log_size()
+        while True:
             if self.healthy():
                 self.log("[backend] 応答しました")
                 return
             code = proc.poll()
             if code not in (None, 0):
                 raise BackendError(f"起動コマンドが終了コード {code} で止まりました。{self.log_path} を見てください")
+            now = time.monotonic()
+            size = self._log_size()
+            if size != last_size:
+                last_size, last_progress = size, now
+            if now - last_progress > self.cfg.startup_timeout_s:
+                raise BackendError(
+                    f"{self.cfg.startup_timeout_s:.0f} 秒のあいだ起動が進みませんでした。{self.log_path} を見てください")
+            if now - started > self.cfg.startup_max_s:
+                raise BackendError(
+                    f"{self.cfg.startup_max_s:.0f} 秒待っても応答しませんでした。{self.log_path} を見てください")
             time.sleep(3)
-        raise BackendError(f"{self.cfg.startup_timeout_s:.0f} 秒待っても応答しませんでした。{self.log_path} を見てください")
+
+    def _log_size(self) -> int:
+        try:
+            return self.log_path.stat().st_size
+        except OSError:
+            return -1
 
     def release(self) -> None:
         if not (self.started_here and self.manage and self.cfg.stop_cmd):

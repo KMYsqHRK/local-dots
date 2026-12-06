@@ -22,7 +22,8 @@ class BackendConfig:
     manage: bool = True  # 止まっていれば start_cmd で起動し、終わったら stop_cmd で止める
     start_cmd: list[str] = field(default_factory=list)
     stop_cmd: list[str] = field(default_factory=list)
-    startup_timeout_s: float = 600.0
+    startup_timeout_s: float = 600.0  # 起動ログが止まってから、これだけ待つ
+    startup_max_s: float = 10800.0  # ログが進んでいても、全体でこれ以上は待たない
     request_timeout_s: float = 600.0
     temperature: float = 0.3
     max_tokens: int = 1024

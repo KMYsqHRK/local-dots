@@ -16,6 +16,8 @@ start_cmd = [
   "--yes", "--no-tui",
 ]
 stop_cmd = ["strata", "launch", "--stop"]
+# strata の起動ログが止まってから、これだけ待つ。ダウンロードや検証でログが進んでいる間は待ち続ける
+# (全体の上限は startup_max_s、初期値 3 時間)。起動しきれなかったら、自分で起こしたサーバーは止める。
 startup_timeout_s = 600
 
 temperature = 0.3
@@ -28,7 +30,7 @@ thinking = false          # Qwen の思考モード。16K 以上なら true も�
 
 # Qwen4-35B-A3B(Strata 0.2.26 以降)。8GB のカードでは compact しか RAM に収まらない。
 # ポートを 8081 に分けて、8080 で動いている Qwen3.6 と取り違えないようにする。
-# フラグは利用者の報告からで、まだ未確認。先に `strata launch ... --plan` で確かめる。
+# 2026-12-05 にこのフラグで起動し、応答することを確かめた(エンジン 0.1.74、モデル 11.5 GB)。
 [backends.qwen4]
 base_url = "http://127.0.0.1:8081/v1"
 start_cmd = [
@@ -37,7 +39,7 @@ start_cmd = [
   "--access", "local", "--port", "8081",
   "--yes", "--no-tui",
 ]
-startup_timeout_s = 900   # 初回は読み込みに時間がかかる
+startup_timeout_s = 900   # 初回はモデルの検証で、ログが数分止まることがある
 
 [paths]
 dots_dir = "dots"
