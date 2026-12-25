@@ -33,10 +33,10 @@ Strata をすでに手で起動している場合や、起動・停止させた�
 `localdots.toml` の `[backends.<名前>]` に、`[backend]` と違う項目だけを書いておくと、`--backend <名前>` を付けたときだけそちらで動きます。付けなければ、これまでどおり `[backend]` です。
 
 ```powershell
-python -m localdots --backend qwen4 run robotics-trends   # Qwen4-35B-A3B(ポート 8081)で一度だけ動かす
+python -m localdots --backend qwen36 run robotics-trends   # Qwen3.6-35B-A3B(ポート 8081)で一度だけ動かす
 ```
 
-速さを比べるときは、Strata のエンジンのログに出る `prompt ... read in ... (xx tok/s)` と `generated ... (xx tok/s)` を見ます。Qwen3.6 は、RTX 3050 で読み込みが約 120、生成が約 28 トークン/秒です。
+速さを比べるときは、Strata のエンジンのログに出る `prompt ... read in ... (xx tok/s)` と `generated ... (xx tok/s)` を見ます。RTX 3050 では、Enpitsu は読み込みが約 700、生成が約 40、Qwen3.6 は読み込みが約 120、生成が約 28 トークン/秒です(Qwen3.6 は Strata 0.2.42 より前の値)。
 
 ### 定期実行
 
@@ -146,7 +146,7 @@ LOCALDOTS_SMTP_PASSWORD=xxxxxxxxxxxxxxxx
 
 設定はルートの2つのファイルにまとめてあります。
 
-- **`localdots.toml`**: LLM サーバーの場所、起動・停止コマンド、コンテキスト長、担当ごとの上書き。初期値は RTX 3050 8GB / RAM 32GB で Qwen3.6-35B-A3B が動いた設定です。
+- **`localdots.toml`**: LLM サーバーの場所、起動・停止コマンド、コンテキスト長、担当ごとの上書き。今の設定は RTX 3050 8GB / RAM 64GB で Enpitsu-JA v2.1(Qwen4-35B-A3B の日本語調整版)が動いたものです。RAM 32GB なら `[backends.qwen36]` の設定を使ってください。
   - `[dots.<名前>.schedule]` で時刻や曜日を、`[dots.<名前>.settings]` で保存先などを、`dots/<名前>/dot.toml` に手を入れずに変えられます。`enabled = false` で止めることもできます。
 - **`.env`**: パスワードと API キー(上を参照)。
 

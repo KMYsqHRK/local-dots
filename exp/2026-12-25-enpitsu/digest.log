@@ -1,0 +1,8 @@
+[backend] 起動します: strata launch --family qwen4-35b-a3b --model ud-q4_k_m --model-path C:\Users\kmysq\AppData\Local\Strata\custom\enpitsu-ja-v2.1\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf --custom-label enpitsu-v21 --set ple-gguf=C:\Users\kmysq\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-PLE-Q4.gguf --context 16k --parallel 1 --mtp off --vision off --access local --port 8080 --yes --no-tui
+[backend] 応答しました
+[robotics-digest] 1: tonight {}
+[robotics-digest] 2: write_overview {"text": "ソフトロボティクスの概念提起から器用な手への道\n\n剛性の高い従来ロボットが雑然とした環境で物を掴むのに困難であるという課題に対し、2008年のソフトロボティクス論文がタコのアームやゾウの鼻などの生物に着想を得た軟体構
+[robotics-digest] 3: publish {}
+[robotics-digest] 4: finish {"summary": "センサー・ハードウェア/手(ハンド・グリッパと触覚)段階のダイジェストを完成させた。概説1059字を書き、ダイジェスト・年表・ロードマップの3ファイルを出力した。メールはSMTP設定未構成のため未送信。次回はメール
+[robotics-digest] done: センサー・ハードウェア/手(ハンド・グリッパと触覚)段階のダイジェストを完成させた。概説1059字を書き、ダイジェスト・年表・ロードマップの3ファイルを出力した。メールはSMTP設定未構成のため未送信。次回はメール設定の確認が必要。
+[backend] 停止します: strata launch --stop

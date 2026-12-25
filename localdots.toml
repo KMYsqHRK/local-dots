@@ -8,11 +8,18 @@ model = ""                # 空ならサーバーの先頭のモデル
 # true なら、サーバーが止まっていれば start_cmd で起動し、終わったら stop_cmd で止める。
 # もともと動いていたサーバーは止めない。
 manage = true
-# RTX 3050 8GB / RAM 32GB で動いた設定(MMQ の作業バッファを使わない、MTP なし、16K)
+# Enpitsu-JA v2.1(Qwen4-35B-A3B の日本語調整版、Q4_K_M)。2026-12-25 に Qwen3.6 から切り替えた。
+# RTX 3050 8GB / RAM 64GB、Strata 0.2.42(エンジン 0.1.94)で確認(exp/2026-12-25-enpitsu/)。
+# 起動すると RAM の空きが 24GB ほど減る(実測)。RAM が 32GB しかないときは [backends.qwen36] を使う。
+# Strata は決まったファイル名しか探さないので、本体に UD-Q4_K_M の名前のハードリンクを張ってある。
+# 単語表(PLE)は、Enpitsu 付属の Q5_0 ではなく公式の Q4 を使う。
 start_cmd = [
-  "strata", "launch", "--family", "qwen36", "--model", "ud-q4_k_xl",
+  "strata", "launch", "--family", "qwen4-35b-a3b", "--model", "ud-q4_k_m",
+  "--model-path", 'C:\Users\kmysq\AppData\Local\Strata\custom\enpitsu-ja-v2.1\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf',
+  "--custom-label", "enpitsu-v21",
+  "--set", 'ple-gguf=C:\Users\kmysq\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-PLE-Q4.gguf',
   "--context", "16k", "--parallel", "1", "--mtp", "off", "--vision", "off",
-  "--access", "local", "--port", "8080", "--set", "STRATA_Q36_NO_MMQ=1",
+  "--access", "local", "--port", "8080",
   "--yes", "--no-tui",
 ]
 stop_cmd = ["strata", "launch", "--stop"]
@@ -25,13 +32,23 @@ max_tokens = 1024
 context_tokens = 16384    # サーバーの --context と合わせる
 thinking = false          # Qwen の思考モード。16K 以上なら true も試す価値あり
 
-# --- 試しに別のモデルで動かす: python -m localdots --backend qwen4 run <dot>
+# --- 試しに別のモデルで動かす: python -m localdots --backend qwen36 run <dot>
 # [backend] の上に、ここに書いた項目だけを重ねる。
 
-# Qwen4-35B-A3B(Strata 0.2.26 以降)。8GB のカードでは compact しか RAM に収まらない。
-# ポートを 8081 に分けて、8080 で動いている Qwen3.6 と取り違えないようにする。
+# Qwen3.6-35B-A3B。2026-12-25 までの本番。Enpitsu で困ったら --backend qwen36 で動かすか、[backend] に戻す。
+[backends.qwen36]
+base_url = "http://127.0.0.1:8081/v1"
+start_cmd = [
+  "strata", "launch", "--family", "qwen36", "--model", "ud-q4_k_xl",
+  "--context", "16k", "--kv", "fp16", "--parallel", "1", "--mtp", "off", "--vision", "off",
+  "--access", "local", "--port", "8081", "--set", "STRATA_Q36_NO_MMQ=1",
+  "--yes", "--no-tui",
+]
+
+# Qwen4-35B-A3B(Strata 0.2.26 以降)。RAM 32GB の頃は compact しか収まらなかった。
+# 試すものはポートを 8081 に分けて、8080 の本番と取り違えないようにする。
 # 2026-12-05 にこのフラグで起動し、応答することを確かめた(エンジン 0.1.74、モデル 11.5 GB)。
-# 論文まとめでは数本目から日本語が英語まじりに崩れたので、本番は Qwen3.6 のまま(exp/2026-12-06-qwen4/)。
+# 論文まとめでは数本目から日本語が英語まじりに崩れたので、本番には使わない(exp/2026-12-06-qwen4/)。
 [backends.qwen4]
 base_url = "http://127.0.0.1:8081/v1"
 start_cmd = [
@@ -41,23 +58,6 @@ start_cmd = [
   "--yes", "--no-tui",
 ]
 startup_timeout_s = 900   # 初回はモデルの検証で、ログが数分止まることがある
-
-# Enpitsu-JA v2.1(Qwen4-35B-A3B の日本語調整版、Q4_K_M)。RAM 64GB にして動くようになった。
-# 2026-12-25 に Strata 0.2.42(エンジン 0.1.94)で確認(exp/2026-12-25-enpitsu/)。
-# Strata は決まったファイル名しか探さないので、本体に UD-Q4_K_M の名前のハードリンクを張ってある。
-# 単語表(PLE)は、Enpitsu 付属の Q5_0 ではなく公式の Q4 を使う。
-[backends.enpitsu]
-base_url = "http://127.0.0.1:8081/v1"
-start_cmd = [
-  "strata", "launch", "--family", "qwen4-35b-a3b", "--model", "ud-q4_k_m",
-  "--model-path", 'C:\Users\kmysq\AppData\Local\Strata\custom\enpitsu-ja-v2.1\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf',
-  "--custom-label", "enpitsu-v21",
-  "--set", 'ple-gguf=C:\Users\kmysq\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-PLE-Q4.gguf',
-  "--context", "16k", "--parallel", "1", "--mtp", "off", "--vision", "off",
-  "--access", "local", "--port", "8081",
-  "--yes", "--no-tui",
-]
-startup_timeout_s = 900
 
 [paths]
 dots_dir = "dots"

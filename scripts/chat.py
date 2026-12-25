@@ -1,8 +1,8 @@
 """動いている LLM サーバーと、ターミナルで話す。サーバーの起動や停止はしない。
 
-    python scripts/chat.py                 # [backend] (Qwen3.6, 8080)
-    python scripts/chat.py --backend qwen4 # [backends.qwen4] (8081)
-    python scripts/chat.py --backend qwen4 --think
+    python scripts/chat.py                 # [backend] (Enpitsu, 8080)
+    python scripts/chat.py --backend qwen36 # [backends.qwen36] (8081)
+    python scripts/chat.py --backend qwen36 --think
 
 /reset で会話を忘れる、/exit か Ctrl+C で終わる。
 """
