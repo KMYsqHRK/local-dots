@@ -42,6 +42,23 @@ start_cmd = [
 ]
 startup_timeout_s = 900   # 初回はモデルの検証で、ログが数分止まることがある
 
+# Enpitsu-JA v2.1(Qwen4-35B-A3B の日本語調整版、Q4_K_M)。RAM 64GB にして動くようになった。
+# 2026-12-25 に Strata 0.2.42(エンジン 0.1.94)で確認(exp/2026-12-25-enpitsu/)。
+# Strata は決まったファイル名しか探さないので、本体に UD-Q4_K_M の名前のハードリンクを張ってある。
+# 単語表(PLE)は、Enpitsu 付属の Q5_0 ではなく公式の Q4 を使う。
+[backends.enpitsu]
+base_url = "http://127.0.0.1:8081/v1"
+start_cmd = [
+  "strata", "launch", "--family", "qwen4-35b-a3b", "--model", "ud-q4_k_m",
+  "--model-path", 'C:\Users\kmysq\AppData\Local\Strata\custom\enpitsu-ja-v2.1\Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf',
+  "--custom-label", "enpitsu-v21",
+  "--set", 'ple-gguf=C:\Users\kmysq\AppData\Local\Strata\Strata-data\models\qwen4-35b-a3b\Qwen4-35B-A3B-PLE-Q4.gguf',
+  "--context", "16k", "--parallel", "1", "--mtp", "off", "--vision", "off",
+  "--access", "local", "--port", "8081",
+  "--yes", "--no-tui",
+]
+startup_timeout_s = 900
+
 [paths]
 dots_dir = "dots"
 state_dir = "state"
