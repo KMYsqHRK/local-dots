@@ -1,0 +1,381 @@
+[
+ {
+  "id": "s2:1c40031955147ed549b01c5d2503992a022af69b",
+  "title": "Exercise Is Associated with Reduced Risk for Incident Dementia among Persons 65 Years of Age and Older",
+  "url": "https://www.semanticscholar.org/paper/1c40031955147ed549b01c5d2503992a022af69b",
+  "source": "history",
+  "step": "hands-touch",
+  "record": null,
+  "skipped": "運動と認知症の疫学研究であり、ロボティクスやその基礎(センサー、機構、制御など)とは無関係。"
+ },
+ {
+  "id": "s2:b29f6a3ae126dab739dd27160bf8d0248b77a071",
+  "title": "Soft robotics: Biological inspiration, state of the art, and future research",
+  "url": "https://www.semanticscholar.org/paper/b29f6a3ae126dab739dd27160bf8d0248b77a071",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "従来の剛体構造のロボットは非構造化環境での操作が困難であるという問題に対し、生物(タコやゾウの鼻など)の軟体構造に着想を得たソフトロボットの設計・モデル化・作製・制御について概説している。冗長な自由度を持つ軟体構造により、混雑した環境でも繊細な作業が可能になることを示している。デザイン、モデリング、製造、制御における課題も整理している。",
+   "novelty": "従来の剛体マニピュレータに対して、生物の軟体構造に着想を得たソフトロボットの可能性と課題を包括的にレビューしたもの。",
+   "importance": 5
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:a2dda10afd7d2e443dbacc2e1f7f7606da34493a",
+  "title": "Objectively measured physical capability levels and mortality: systematic review and meta-analysis",
+  "url": "https://www.semanticscholar.org/paper/a2dda10afd7d2e443dbacc2e1f7f7606da34493a",
+  "source": "history",
+  "step": "hands-touch",
+  "record": null,
+  "skipped": "身体的能力(握力など)と死亡率の疫学的メタアナリシスであり、ロボティクスやその基礎とは無関係。"
+ },
+ {
+  "id": "s2:209ab82d6c4bd82fc9b4d8c2864a006c7c9e77cf",
+  "title": "Cell Biology of Ischemia/Reperfusion Injury",
+  "url": "https://www.semanticscholar.org/paper/209ab82d6c4bd82fc9b4d8c2864a006c7c9e77cf",
+  "source": "history",
+  "step": "hands-touch",
+  "record": null,
+  "skipped": "虚血再灌流障害の細胞生物学レビューであり、ロボティクスやその基礎とは無関係。"
+ },
+ {
+  "id": "s2:724623990e4404cd78f3373ba408a7990bcb1bb4",
+  "title": "Ultrathin and lightweight organic solar cells with high flexibility",
+  "url": "https://www.semanticscholar.org/paper/724623990e4404cd78f3373ba408a7990bcb1bb4",
+  "source": "history",
+  "step": "hands-touch",
+  "record": null,
+  "skipped": "超薄型有機太陽電池の材料・デバイス研究であり、ロボティクスやその基礎とは直接関係しない。電子皮膚への言及はあるが主眼ではない。"
+ },
+ {
+  "id": "s2:7d2c095ea6dbab250f336e92499498ce952bf9ba",
+  "title": "25th Anniversary Article: A Soft Future: From Robots and Sensor Skin to Energy Harvesters",
+  "url": "https://www.semanticscholar.org/paper/7d2c095ea6dbab250f336e92499498ce952bf9ba",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "ソフトロボット、電子皮膚、エネルギーハーベスタという軟性材料に基づくデバイスの研究動向を包括的にレビューしている。多自由度で駆動するソフトロボティクスの異なる駆動機構、超柔軟回路や太陽電池を含むセンサー皮膚の最新例、自己治癒・カモフラージュなどの追加機能、誘電エラストマーに基づくソフトエネルギーハーベスタの可能性を論じている。",
+   "novelty": "従来の剛性材料ベースのロボットやセンサーに対して、軟性材料で構成された多自由度駆動のソフトロボット、電子皮膚、エネルギーハーベスタを横断的に整理したレビューである。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:0686645a028567f6221ea6bfd54ae96a8f56145c",
+  "title": "Electromyography data for non-invasive naturally-controlled robotic hand prostheses",
+  "url": "https://www.semanticscholar.org/paper/0686645a028567f6221ea6bfd54ae96a8f56145c",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "義手制御の非侵襲的かつ自然な操作を実現するため、表面筋電図(EMG)、手の運動学、把持力を同時計測したベンチマークデータベースを提案している。最先端の特徴量抽出と機械学習による手動作の認識が可能なことを検証しており、世界中の研究グループが運動認識や力制御アルゴリズムを開発・比較できる基盤を提供する。",
+   "novelty": "従来の限定的な筋電義手の制御に対して、筋電図・手首運動・把持力を統合した公開データベースにより、非侵襲かつ自然な義手制御アルゴリズムの開発と客観的検証を可能にした。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:abd1be4fd67cde8756e88c60bc0fa29d7d8ed312",
+  "title": "A chameleon-inspired stretchable electronic skin with interactive colour changing controlled by tactile sensing",
+  "url": "https://www.semanticscholar.org/paper/abd1be4fd67cde8756e88c60bc0fa29d7d8ed312",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "カメレオンの皮膚変色を模倣し、伸縮性の抵抗式圧力センサーと有機エレクトロクロム素子を全溶液プロセスで統合した電子皮膚を開発した。加わる圧力の大きさと持続時間に応じて色が変化し、その色変化自体で圧力を識別できる双方向のインタラクティブ機能を実現している。ウェアラブルデバイス、義手、スマートロボットへの応用が期待される。",
+   "novelty": "従来の伸縮性センサーや色変化素子が個別に研究されていた中、両者を単一シート上で統合し、触覚による色制御と色による触覚識別を相互に可能にした点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:ed7b0fc6ea8c56ef49070e79791d5fb032f5ecfd",
+  "title": "Ultraflexible organic photonic skin",
+  "url": "https://www.semanticscholar.org/paper/ed7b0fc6ea8c56ef49070e79791d5fb032f5ecfd",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "厚さ3μmの超可撓性三色PLEDと有機フォトディテクタを統合し、皮膚表面に電子表示とセンシング機能を備えたオプトエレクトロニックスキンを開発した。指に貼付した反射型パルスオキシメータや七セグメント表示など、身体上で直接データを可視化する応用を実証している。ロール・トゥ・ロール製造により高スループット・低コスト量産を見込む。",
+   "novelty": "従来の単機能の薄膜電子素子に対して、発光と受光を同一超薄層シート上で統合し、皮膚上に直接表示と計測を両立させた点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:209a2428749696b5e42a7cddde77494cf824e4fe",
+  "title": "GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force",
+  "url": "https://www.semanticscholar.org/paper/209a2428749696b5e42a7cddde77494cf824e4fe",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "ソフトエラストマの接触面の変形をカメラで撮像し、物体形状・力・スリップを高空間分解能で推定する視覚ベース触覚センサーGelSightを提案した。従来型の接触力計測ではなく幾何学変形の直接計測を基本とし、その変形から力や滑りも推論する設計としている。ロボットハンドへの実装と素材認識・把持中の物体位置推定などでの性能を実証している。",
+   "novelty": "従来の接触力に焦点を当てた触覚センサーに対して、ソフト面の変形を画像として直接捉え、形状・力・スリップを統一的に高解像度で推定する方式を提案した点が新しい。",
+   "importance": 5
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:725da90c18240f6502452d5b4e966f1af2a88995",
+  "title": "Ultrastretchable, transparent triboelectric nanogenerator as electronic skin for biomechanical energy harvesting and tactile sensing",
+  "url": "https://www.semanticscholar.org/paper/725da90c18240f6502452d5b4e966f1af2a88995",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "エラストマとイオン性ハイドロゲルをハイブリッドした軟質トリボ電極ナノジェネレータ(STENG)を開発し、伸縮率1160%・可視光透明率96.2%を同時に実現した。人体運動から電力を変換して電子時計を駆動するとともに、圧力感知による触覚センシングも可能としている。軟質・ウェアラブル電子機器向けの多機能電源としての応用を示している。",
+   "novelty": "従来の伸縮性または透明性のどちらか一方しか満たしていなかったエネルギー変換素子に対して、超高伸縮と高透明を同時に達成し、エネルギー収獲と触覚を単一素子で両立させた点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:2219a56681200f0e8b02b6327d18a2f32cb7c1d5",
+  "title": "Skin-inspired highly stretchable and conformable matrix networks for multifunctional sensing",
+  "url": "https://www.semanticscholar.org/paper/2219a56681200f0e8b02b6327d18a2f32cb7c1d5",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "ポリイミド構造に複数のセンサユニットを統合した伸縮性マトリクスネットワーク(SCMN)を提案し、温度・面内歪み・湿度・光・磁場・圧力・近接の7刺激を同時検出可能にした。三次元積層と広面積展開にも対応し、知能義肢への実装で実時間圧力マッピングと温度推定を実証した。ヒューマノイドロボットや人間機械インターフェースへの応用を展望している。",
+   "novelty": "従来の電子皮膚が複数刺激の同時検出において信号結合の問題を抱えていたのに対し、マトリクス構造で各センサモードを分離し7種類の刺激を同時に感知できるようにした点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:4ddb3bc8533d87d6e24d0b6ac4f062544c6ee383",
+  "title": "A hierarchically patterned, bioinspired e-skin able to detect the direction of applied pressure for robotics",
+  "url": "https://www.semanticscholar.org/paper/4ddb3bc8533d87d6e24d0b6ac4f062544c6ee383",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "人間の真皮・表皮の接着構造を模した三次元構造と葉序配列のピラミッド微小構造を持つ静電容量型電子皮膚を開発し、法線力と接線力をリアルタイムで弁別可能にした。ミリ秒応答・低ヒステリシス・高安定性を実現し、ロボットアームの触覚フィードバック制御に適用した。スリップ検出や脆弱物との相互作用に有効であることを示している。",
+   "novelty": "従来の電子皮膚が法線力のみを計測していたのに対し、真皮表皮構造と葉序ピラミッドで接線力も弁別し、スリップ検出を可能にした点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:55c9923a3a5bae83dd61f4e31ca5d41fc5e5248f",
+  "title": "Electronic Skin: Recent Progress and Future Prospects for Skin‐Attachable Devices for Health Monitoring, Robotics, and Prosthetics",
+  "url": "https://www.semanticscholar.org/paper/55c9923a3a5bae83dd61f4e31ca5d41fc5e5248f",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "皮膚装着型デバイス、ロボット、義肢の3用途に焦点を当てた電子皮膚研究の包括的レビューを提示した。伸縮性・自己修復材料、触覚センシング、三次元大面積統合、ニューロモーフィック信号処理、神経インターフェース電極などの技術課題を整理し、各分野の進捗と展望を論じている。",
+   "novelty": "従来の電子皮膚レビューが材料や単一機能に偏っていたのに対し、健康監視・ロボット・義肢の3用途軸で技術要素を体系的に整理した点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:fee1e72a23203f00943db68ba9c0e444e12097aa",
+  "title": "Trends and challenges in robot manipulation",
+  "url": "https://www.semanticscholar.org/paper/fee1e72a23203f00943db68ba9c0e444e12097aa",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "ロボットマニピュレーションの歴史を1960年代の固定動作から、コンピュータビジョン・触覚・AIを統合した自律操作へと位置づけ、現在の進捗と課題を整理した。単純なピンチグリッパからランダム集まりからの物体認識・選択・操作への発展を概観し、視覚・処理能力・触覚材料の進歩がもたらす影響を論じている。",
+   "novelty": "従来のマニピュレーションレビューが個別手法に偏っていたのに対し、人間の器用さの構成要素(手・触覚・視覚・筋出力)を軸に技術発展を体系化した点が新しい。",
+   "importance": 5
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:e31e5667244df47cec48f95d8d433e9fb4b514a7",
+  "title": "Evidence of the COVID-19 Virus Targeting the CNS: Tissue Distribution, Host–Virus Interaction, and Proposed Neurotropic Mechanisms",
+  "url": "https://www.semanticscholar.org/paper/e31e5667244df47cec48f95d8d433e9fb4b514a7",
+  "source": "history",
+  "step": "hands-touch",
+  "record": null,
+  "skipped": "ロボティクスやその基礎と無関係な医学論文(COVID-19と中枢神経系)。"
+ },
+ {
+  "id": "s2:81fee6fcac7370653d0e768380e95b66c67813ad",
+  "title": "Evidence that Vitamin D Supplementation Could Reduce Risk of Influenza and COVID-19 Infections and Deaths",
+  "url": "https://www.semanticscholar.org/paper/81fee6fcac7370653d0e768380e95b66c67813ad",
+  "source": "history",
+  "step": "hands-touch",
+  "record": null,
+  "skipped": "ロボティクスやその基礎と無関係な栄養学・医学論文(ビタミンD補給と呼吸器感染症)。"
+ },
+ {
+  "id": "arxiv:2005.14679",
+  "title": "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor With Application to In-Hand Manipulation",
+  "url": "https://arxiv.org/abs/2005.14679",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "ロボットの把持内操作において接触力の正確な検出が課題となる中、低コストで小型かつ高解像度の触覚センサーDIGITを提案した。従来のビジョンベース触覚センサーを多指ハンドに実装可能なサイズまで小型化し、製造の容易さ・再現性・信頼性を改善している。深層ニューラルネットワークのモデルベースコントローラを訓練し、多指ロボットハンドでガラスビー玉の把持内操作を実証した。",
+   "novelty": "従来のビジョンベース触覚センサーに対して、多指ハンドに載せられる小型化と製造プロセスの簡素化・信頼性向上を実現した。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:0d7161b73995c382fc59137bb4cc119bac88592b",
+  "title": "A breathable, biodegradable, antibacterial, and self-powered electronic skin based on all-nanofiber triboelectric nanogenerators",
+  "url": "https://www.semanticscholar.org/paper/0d7161b73995c382fc59137bb4cc119bac88592b",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "通気性・生分解性・抗菌性・自己発電を備えた電子皮膚を、全ナノファイバー摩擦電極ナノジェネレータで開発した。PLGAとPVAの間に銀ナノワイヤーを挟み構造を作り、微細〜納細の多孔質構造により接触帯電面積と熱・水分伝達チャネルを確保している。全身の生理信号や関節運動のリアルタイム自己発電モニタリングを実証した。",
+   "novelty": "従来の高感度電子皮膚に対して、通気性・生分解性・抗菌性を同時に実現し、着用の快適さと環境適合性を加えた。",
+   "importance": 3
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2402.10329",
+  "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+  "url": "https://arxiv.org/abs/2402.10329",
+  "source": "history",
+  "step": "hands-touch",
+  "record": {
+   "summary": "人間の手元デモをそのままロボットポリシーに転移できるデータ収集・学習フレームワークUMIを提案した。手持ちグリッパと遅延整合・相対軌道表現を組み合わせたポリシーインターフェースにより、双腕・動的操作のデータを低コストで収集し、複数ロボットへのゼロショット展開を実現している。多様な人間デモのみで新環境・新物体への汎化を実証した。",
+   "novelty": "従来のロボット本体での教示に対して、手持ちグリッパによる野外出力デモから直接ポリシーを学習し、ハードウェア非依存で複数プラットフォームに展開できる枠組みを実現した。",
+   "importance": 5
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2502.05485",
+  "title": "HAMSTER: Hierarchical Action Models For Open-World Robot Manipulation",
+  "url": "https://arxiv.org/abs/2502.05485",
+  "source": "recent",
+  "step": "hands-touch",
+  "record": {
+   "summary": "オープンワールドロボット操作のために階層型VLAモデルHAMSTERを提案した。上位VLMが粗い2Dパスを予測し、下位3D認識ポリシーが精密操作を行う構造で、オフドメインデータを効果的に活用できる。実機実験で7軸の一般化平均20%向上を実証した。",
+   "novelty": "従来の単一モリシックVLAに対して、階層構造により上位・下位それぞれに負担を分散し、身体・力学・外観・タスク意味の大きなドメインギャップを跨いで転移できるようにした。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:d53c065acc5f869fe97d918aa9f7888ca1d9eef6",
+  "title": "A natural biomimetic prosthetic hand with neuromorphic tactile sensing for precise and compliant grasping",
+  "url": "https://www.semanticscholar.org/paper/d53c065acc5f869fe97d918aa9f7888ca1d9eef6",
+  "source": "recent",
+  "step": "hands-touch",
+  "record": {
+   "summary": "軟体関節と剛性骨格を組み合わせた生体模倝義手を提案し、人間の皮膚機構受容器に着想を得た3層ニューロモルフィック触覚センサを統合した。軟体と剛性の利点を両立し、多様な日常物体を準動作的に把持しながら平均99.69%の分類精度で物体を識別した。筋電図制御により上肢喪失者が柔軟物体を精密に把持できることを実証した。",
+   "novelty": "従来の軟体または剛性の一方だけの義手に対して、両者を統合し多層ニューロモルフィック触覚で質感識別98.38%を達成した点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2510.21571",
+  "title": "Scalable Vision-Language-Action Model Pretraining for Robotic Manipulation with Real-Life Human Activity Videos",
+  "url": "https://arxiv.org/abs/2510.21571",
+  "source": "recent",
+  "step": "hands-touch",
+  "record": {
+   "summary": "人間の手を器用なエンドエフェクタと見なし、注釈のない一人称視点の実生活動画をそのままロボットVLA訓練データに変換する自動パイプラインを提案した。100万エピソード・2600万フレームのデータを構築し、アトミックな手活動セグメントと3D手首運動・カメラ運動を生成する。事前学習済みモデルは未知環境でゼロショット動作を示し、少量の実機データでのファインチューニングで成功率と汎化が大幅に向上した。",
+   "novelty": "従来のロボット自身によるデータ収集に代わり、注釈なしの人間一人称動画から完全自動でVLA訓練データを生成するスケーラブルな手法を提案した点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2503.06669",
+  "title": "AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+  "url": "https://arxiv.org/abs/2503.06669",
+  "source": "recent",
+  "step": "hands-touch",
+  "record": {
+   "summary": "217タスク・100万超の軌跡を含む大規模マニピュレーションプラットフォームAgiBot Worldを提案した。グリッパから器用な手や視触覚センサーまで拡張可能で、潜在行動表現を使う汎用ポリシーGO-1はデータ量増加に対して予測可能な性能スケーリングを示す。Open X-Embodiment比で平均30%の性能向上を達成し、複雑な器用タスクで60%超の成功率を実現した。",
+   "novelty": "従来の小規模データセットに対して桁違いの規模とグリッパから器用な手への拡張性を持ち、潜在行動表現による予測可能なスケーリング則を実証した点が新しい。",
+   "importance": 5
+  },
+  "skipped": null
+ },
+ {
+  "id": "s2:b5be733e27621f6ccbba98cea96418d9a1c100f5",
+  "title": "Triboelectric tactile sensor for pressure and temperature sensing in high-temperature applications",
+  "url": "https://www.semanticscholar.org/paper/b5be733e27621f6ccbba98cea96418d9a1c100f5",
+  "source": "recent",
+  "step": "hands-touch",
+  "record": {
+   "summary": "既存の触覚センサーが高温環境で動作しないという問題に対し、摩擦電ナノジェネレータ技術と非対称構造を用いた自己駆動型マルチモーダル触覚センサーを開発した。圧力と温度を独立に出力し、200℃でも安定動作しながら人間の皮膚限界(60℃)を超える高温感知を実現した。複雑な物体の並列認識率94%を達成し、人間・ロボット・環境の相互作用の幅を広げる。",
+   "novelty": "従来の触覚センサーが対応できなかった高温環境(最大200℃)で圧力と温度を同時検出する自己駆動型マルチモーダル構造を実現した点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2501.02116",
+  "title": "Humanoid Locomotion and Manipulation: Current Progress and Challenges in Control, Planning, and Learning",
+  "url": "https://arxiv.org/abs/2501.02116",
+  "source": "recent",
+  "step": "hands-touch",
+  "record": {
+   "summary": "ヒューマノイドロボットの歩行とマニピュレーションについて、モデルベース手法と学習ベース手法の双方を包括的にレビューした。接触計画・全身制御・強化学習・模倣学習・基盤モデル統合を整理し、全身触覚フィードバックが接触豊富な相互作用に不可欠なモダリティであることを強調した。両パラダイムの長所・限界を多角的に比較し、今後の課題と解決策を提示している。",
+   "novelty": "歩行とマニピュレーションを統合的に扱い、特に全身触覚フィードバックの役割を明確に位置づけたサーベイとして包括的である。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2612.06259",
+  "title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+  "url": "https://arxiv.org/abs/2612.06259",
+  "source": "new",
+  "step": "new",
+  "record": {
+   "summary": "ロボット設計に複雑な力学と制御の専門知識が必要で試作サイクルが遅いという問題に対し、言語プロンプトから最適化された設計・制御器・製造可能部品を生成する学習不要の共設計フレームワークL2Dを提案した。アーム、グリッパ、ハンド、四足、ヒューマノイドの5系統にまたがる共設計空間を持ち、シミュレーションで負荷下最適化→3D印刷→実機展開までを自動化する。15タスク・5系統で実証し、うち2タスクは実機でも動作確認した。",
+   "novelty": "従来のロボット設計が手動の試作サイクルに依存するのに対し、言語プロンプトから物理シミュレーションに基づき設計変更と制御器を自動生成し製造までつなぐ点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2612.06185",
+  "title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
+  "url": "https://arxiv.org/abs/2612.06185",
+  "source": "new",
+  "step": "new",
+  "record": {
+   "summary": "異なるエンボディメント間での操作経験の共有が動作空間や運動パターンの差異で困難になる問題に対し、タスク空間の運動と視覚的文脈における力学学習で共有アクション表現を接地するWAXを提案した。段階的訓練でまず人間・ロボットデータから共有エンドエフェクタ運動を学び、適応時にエンボディメント固有の関節教師信号を加えつつタスク空間教師信号を維持する。約1万時間の人間データと250時間のロボットデータで訓練し、グリッパと器用な手の両方のベンチマークで有効性を示した。",
+   "novelty": "従来のクロスエンボディメント学習が動作空間の差異を直接扱うのに対し、タスク空間運動での接地と視覚的文脈条件付き力学予測を段階的に組み合わせる点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2612.06159",
+  "title": "RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model",
+  "url": "https://arxiv.org/abs/2612.06159",
+  "source": "new",
+  "step": "new",
+  "record": {
+   "summary": "ヒューマノイドの自律全身運動制御が事前計画軌道や遠隔操作に依存しているという問題に対し、テキストや音楽から潜在空間拡散モデルで運動を生成し、モーショントラッキング方針が誘導する微分可能ロボットワールドモデルで力学整合性を保証するRoboMoを提案した。セマンティック分解とコンテキスト条件付き運動予測で長期的な指示を平滑に処理する。テキスト駆動運動生成や音楽駆動ダンス生成の実験で多様な運動生成を示した。",
+   "novelty": "従来の運動生成がキネマティクスの妥当性のみで物理的実行性を保証しないのに対し、微分可能ワールドモデルへの追従誤差の逆伝播で力学可能な領域へ生成分布を誘導する点が新しい。",
+   "importance": 4
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2612.06076",
+  "title": "Exploration through Splicing",
+  "url": "https://arxiv.org/abs/2612.06076",
+  "source": "new",
+  "step": "new",
+  "record": {
+   "summary": "生成型ロボットポリシーがデモに近いパスしか返さないという問題に対し、サンプリングされた複数パスを交点で切り接合して未サンプルの新しい経路を作る訓練不要の演算子スプライシングを提案した。位置・速度・グリッパ状態の整合と残差ギャップの閉包を含む代数、最小ステップや最大進捗を選ぶ厳密なグラフ探索、シームの速度変化を平滑化する演算子を備える。VLAモデル、ワールドモデルプランナー、拡散プランナーに適用し成功率やエピソード長の改善を示した。",
+   "novelty": "従来の方法がパスのタイミング操作に留まるのに対し、パス自体を切り接合してモデルが未生成の経路を実行可能に合成する点が新しい。",
+   "importance": 3
+  },
+  "skipped": null
+ },
+ {
+  "id": "arxiv:2612.06050",
+  "title": "Skip the Calibration Dance: Targetless Multi-Eye Hand-Eye Calibration from Routine Robot Motion",
+  "url": "https://arxiv.org/abs/2612.06050",
+  "source": "new",
+  "step": "new",
+  "record": {
+   "summary": "フィードフォワード再構成モデルがロボット画像からカメラ姿勢と密な幾何を得られる一方、通常動作の短いセグメントには独立した不明スケールがありキャリブレーションに不十分という問題に対し、マルチアイ・マルチスケールのハンドアイキャリブレーションMEMS-HECを提案した。相対姿勢グラフにプールし、回転を半正定数緩和で、並進とスケールを厳密な凸計画で推定する。Gazeboで並進誤差98%、EuRoCで72%の削減を示し、AUTOLab 01では回転SDPが大域最適解を数値許容誤差内で証明した。",
+   "novelty": "従来の単一スケールベースラインに対して、マルチアイ・マルチスケールの相対姿勢グラフと半正定数緩和による厳密な最適性検証を組み合わせる点が新しい。",
+   "importance": 3
+  },
+  "skipped": null
+ }
+]
