@@ -1,0 +1,51 @@
+# local-dots ワークスペース設定のひな形
+# ワークスペース直下に localdots.toml としてコピーして使います。
+
+[backend]
+# OpenAI 互換サーバーの場所(Strata / llama-server / Ollama など)
+base_url = "http://127.0.0.1:8080/v1"
+model = ""                # 空なら /v1/models の先頭
+
+# true なら、サーバーが止まっていれば start_cmd で起動し、終わったら stop_cmd で止める。
+# もともと動いていたサーバーは止めない。
+manage = false
+# 例: Strata を使う場合
+# manage = true
+# start_cmd = [
+#   "strata", "launch", "--family", "<family>", "--model", "<model>",
+#   "--context", "16k", "--parallel", "1",
+#   "--access", "local", "--port", "8080",
+#   "--yes", "--no-tui",
+# ]
+# stop_cmd = ["strata", "launch", "--stop"]
+start_cmd = []
+stop_cmd = []
+startup_timeout_s = 600
+
+temperature = 0.3
+max_tokens = 1024
+context_tokens = 8192
+thinking = false
+
+# 別のモデルを試すプロファイル例: localdots --backend alt run <dot>
+# [backends.alt]
+# base_url = "http://127.0.0.1:8081/v1"
+# start_cmd = [...]
+
+[paths]
+# 単一フォルダーのときは dots_dir、複数フォルダー/リポジトリを束ねるときは dots_dirs を使う
+dots_dir = "dots"
+# dots_dirs = ["dots", "../another-dots/dots"]
+state_dir = "state"
+
+# 担当ごとの設定上書き例(dots/<name>/dot.toml に手を入れずに上書きできる)
+# [dots.my-dot]
+# enabled = true
+#
+# [dots.my-dot.schedule]
+# at = "03:00"
+# window = ["03:00", "05:00"]
+# days = "weekdays"
+#
+# [dots.my-dot.settings]
+# output_dir = "reports/my-dot"

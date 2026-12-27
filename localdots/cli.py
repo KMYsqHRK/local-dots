@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -45,8 +46,67 @@ def example(ctx, text: str) -> dict:
     return {"length": len(text)}
 '''
 
+WORKSPACE_CONFIG_TEMPLATE = """\
+# local-dots ワークスペース設定
 
-def _find_root(start: Path) -> Path:
+[backend]
+# OpenAI 互換サーバーの場所(Strata / llama-server / Ollama など)
+base_url = "http://127.0.0.1:8080/v1"
+model = ""                # 空なら /v1/models の先頭
+
+# true なら、サーバーが止まっていれば start_cmd で起動し、終わったら stop_cmd で止める。
+# もともと動いていたサーバーは止めない。
+manage = false
+start_cmd = []
+stop_cmd = []
+startup_timeout_s = 600
+
+temperature = 0.3
+max_tokens = 1024
+context_tokens = 8192
+thinking = false
+
+# 別のモデルを試すプロファイル例: localdots --backend alt run <dot>
+# [backends.alt]
+# base_url = "http://127.0.0.1:8081/v1"
+# start_cmd = [...]
+
+[paths]
+# 複数リポジトリの dot をまとめて動かすときは dots_dirs = ["dots", "../other-dots/dots"]
+dots_dir = "dots"
+state_dir = "state"
+
+# 担当ごとの設定上書き例(enabled / schedule / settings)
+# [dots.my-dot.schedule]
+# at = "03:00"
+# days = "weekdays"
+"""
+
+ENV_EXAMPLE_TEMPLATE = """\
+# 機密情報(API キー・メール設定など)。.env にコピーして使う(.gitignore 対象)
+
+# メール送信(localdots.mail.send_markdown を使う dot 向け)
+# LOCALDOTS_SMTP_USER=you@gmail.com
+# LOCALDOTS_SMTP_PASSWORD=xxxx-xxxx-xxxx-xxxx
+# LOCALDOTS_MAIL_TO=you@example.com
+# LOCALDOTS_SMTP_HOST=smtp.gmail.com
+# LOCALDOTS_SMTP_PORT=465
+"""
+
+GITIGNORE_TEMPLATE = """\
+state/
+reports/
+.env
+__pycache__/
+*.pyc
+.venv/
+"""
+
+
+def find_root(start: Path) -> Path:
+    env_root = os.environ.get("LOCALDOTS_ROOT")
+    if env_root:
+        return Path(env_root).expanduser().resolve()
     for p in [start, *start.parents]:
         if (p / "localdots.toml").exists():
             return p
@@ -55,7 +115,8 @@ def _find_root(start: Path) -> Path:
 
 def cmd_list(app, dots, args) -> int:
     if not dots:
-        print(f"dot がありません({app.dots_dir})")
+        dirs = ", ".join(str(d) for d in app.dots_dirs)
+        print(f"dot がありません({dirs})")
     inbox = Inbox(app.state_dir)
     now = now_local()
     for d in dots.values():
@@ -152,6 +213,8 @@ def cmd_answer(app, dots, args) -> int:
 
 
 def cmd_new(app, dots, args) -> int:
+    if (app.dots_dir / "dot.toml").exists():
+        raise ConfigError(f"{app.dots_dir} は単体の dot フォルダーなので、その中に新しい dot は作れません")
     path = app.dots_dir / args.name
     if path.exists():
         print(f"{path} はもうあります", file=sys.stderr)
@@ -161,6 +224,31 @@ def cmd_new(app, dots, args) -> int:
     (path / "instructions.md").write_text(INSTRUCTIONS_TEMPLATE, encoding="utf-8")
     (path / "tools.py").write_text(TOOLS_TEMPLATE, encoding="utf-8")
     print(f"{path} を作りました。dot.toml と instructions.md を書き換えてください")
+    return 0
+
+
+def cmd_init(args) -> int:
+    if args.root is not None and args.dir is not None:
+        print("エラー: --root と dir を同時には指定できません", file=sys.stderr)
+        return 1
+    target_dir = args.dir if args.dir is not None else (args.root if args.root is not None else Path("."))
+    root = target_dir.expanduser().resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    (root / "dots").mkdir(exist_ok=True)
+    created: list[str] = []
+    for name, content in [
+        ("localdots.toml", WORKSPACE_CONFIG_TEMPLATE),
+        (".env.example", ENV_EXAMPLE_TEMPLATE),
+        (".gitignore", GITIGNORE_TEMPLATE),
+    ]:
+        target = root / name
+        if not target.exists():
+            target.write_text(content, encoding="utf-8")
+            created.append(name)
+    if created:
+        print(f"{root} に作成しました: {', '.join(created)}")
+    else:
+        print(f"{root} はすでに初期化されています")
     return 0
 
 
@@ -176,10 +264,12 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
 
     p = argparse.ArgumentParser(prog="localdots", description="ローカル LLM で動く、担当を持ったエージェント")
-    p.add_argument("--root", type=Path, help="localdots.toml のあるフォルダー(省略時はカレントから探す)")
-    p.add_argument("--backend", help="localdots.toml の [backends.<名前>] で動かす(例: qwen4)。省略時は [backend]")
+    p.add_argument("--root", type=Path, help="localdots.toml のあるフォルダー(省略時は LOCALDOTS_ROOT またはカレントから探す)")
+    p.add_argument("--backend", help="localdots.toml の [backends.<名前>] で動かす(例: alt)。省略時は [backend]")
     sub = p.add_subparsers(dest="command", required=True)
 
+    s = sub.add_parser("init", help="新しいワークスペース(localdots.toml など)を初期化する")
+    s.add_argument("dir", nargs="?", type=Path, default=None, help="初期化するフォルダー(省略時は --root またはカレント)")
     sub.add_parser("list", help="dot の一覧と、次に動く時刻")
     s = sub.add_parser("status", help="dot の状態と最近の記憶")
     s.add_argument("name")
@@ -200,12 +290,15 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("name")
 
     args = p.parse_args(argv)
+    if args.command == "init":
+        return cmd_init(args)
     commands = {
         "list": cmd_list, "status": cmd_status, "run": cmd_run, "tick": cmd_tick, "watch": cmd_watch,
         "inbox": cmd_inbox, "answer": cmd_answer, "new": cmd_new,
     }
     try:
-        app = load_app(args.root or _find_root(Path.cwd()), backend=args.backend)
+        explicit_root = args.root is not None or bool(os.environ.get("LOCALDOTS_ROOT"))
+        app = load_app(args.root or find_root(Path.cwd()), backend=args.backend, require_config=explicit_root)
         dotenv.load(app.root / ".env")  # メールのパスワードや API キー(git に入れない)
         dots = load_dots(app)
         return commands[args.command](app, dots, args)

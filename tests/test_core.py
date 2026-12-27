@@ -1,18 +1,32 @@
 """LLM を使わずに枠組みを確かめるテスト。python -m unittest discover -s tests"""
 
 import json
+import os
 import shutil
 import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest import mock
 
 from localdots.agent import parse_action, run_dot, trim_messages
-from localdots.config import BackendConfig, AppConfig, ConfigError, Schedule, _parse_schedule, load_dot, parse_duration
+from localdots.cli import find_root, main as cli_main
+from localdots.config import (
+    AppConfig,
+    BackendConfig,
+    ConfigError,
+    Schedule,
+    _parse_schedule,
+    load_app,
+    load_dot,
+    load_dots,
+    parse_duration,
+)
 from localdots.inbox import Inbox
+from localdots.mail import markdown_to_html
 from localdots.scheduler import in_window, is_due
 from localdots.state import DotState, to_iso
-from localdots.tools import ToolArgError, tool, tool_from_func
+from localdots.tools import ToolArgError, ToolContext, tool, tool_from_func
 
 REPO = Path(__file__).resolve().parents[1]
 JST = datetime.now().astimezone().tzinfo
@@ -37,7 +51,7 @@ def act(tool_name, **args):
 class TempApp(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        shutil.copytree(REPO / "dots" / "param-sweep-demo", self.tmp / "dots" / "param-sweep-demo")
+        shutil.copytree(REPO / "examples" / "param-sweep-demo", self.tmp / "dots" / "param-sweep-demo")
         self.app = AppConfig(root=self.tmp, backend=BackendConfig(), dots_dir=self.tmp / "dots", state_dir=self.tmp / "state")
         self.dot = load_dot(self.tmp / "dots" / "param-sweep-demo")
         self.dot.enabled = True  # リポジトリでは定期実行を切ってあるサンプル
@@ -155,12 +169,11 @@ class RootConfigTest(unittest.TestCase):
     def test_dot_overrides(self):
         tmp = Path(tempfile.mkdtemp())
         try:
-            shutil.copytree(REPO / "dots" / "param-sweep-demo", tmp / "dots" / "param-sweep-demo")
+            shutil.copytree(REPO / "examples" / "param-sweep-demo", tmp / "dots" / "param-sweep-demo")
             (tmp / "localdots.toml").write_text(
                 '[dots.param-sweep-demo]\nenabled = true\n'
                 '[dots.param-sweep-demo.schedule]\nat = "02:00"\n'
                 '[dots.param-sweep-demo.settings]\nreport_dir = "x"\n', encoding="utf-8")
-            from localdots.config import load_app, load_dots
 
             dot = load_dots(load_app(tmp))["param-sweep-demo"]
             self.assertTrue(dot.enabled)
@@ -171,6 +184,104 @@ class RootConfigTest(unittest.TestCase):
                 load_app(tmp)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_multiple_dots_dirs_and_find_dot_dir(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            shutil.copytree(REPO / "examples" / "param-sweep-demo", tmp / "group_a" / "param-sweep-demo")
+            single = tmp / "standalone-dot"
+            single.mkdir()
+            (single / "dot.toml").write_text('description = "single"\n[schedule]\nmanual = true\n', encoding="utf-8")
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dirs = ["group_a", "standalone-dot"]\n', encoding="utf-8")
+
+            app = load_app(tmp)
+            dots = load_dots(app)
+            self.assertEqual(set(dots), {"param-sweep-demo", "standalone-dot"})
+            self.assertEqual(app.find_dot_dir("standalone-dot"), single.resolve())
+            ctx = ToolContext(
+                dot=dots["param-sweep-demo"],
+                state=DotState(app.state_dir, "param-sweep-demo"),
+                inbox=Inbox(app.state_dir),
+                now=datetime(2026, 1, 1, 12, 0, tzinfo=JST),
+                app=app,
+            )
+            self.assertEqual(ctx.dot_dir("standalone-dot"), single.resolve())
+
+            # 重複する名前の dot があればエラー
+            shutil.copytree(REPO / "examples" / "param-sweep-demo", tmp / "group_b" / "param-sweep-demo")
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dirs = ["group_a", "group_b"]\n', encoding="utf-8")
+            with self.assertRaises(ConfigError):
+                load_dots(load_app(tmp))
+
+            # 同じディレクトリを別表記で重複指定してもエラーにしない
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dirs = ["group_a", "./group_a"]\n', encoding="utf-8")
+            self.assertEqual(set(load_dots(load_app(tmp))), {"param-sweep-demo"})
+
+            # 存在しないパスを明示指定するとエラー
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dirs = ["group_a", "typo/dots"]\n', encoding="utf-8")
+            with self.assertRaises(ConfigError):
+                load_app(tmp)
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dir = "typo/dots"\n', encoding="utf-8")
+            with self.assertRaises(ConfigError):
+                load_app(tmp)
+
+            # 単体 dot の子フォルダーに dot.toml があっても load_dots / find_dot_dir ともに無視する
+            nested = single / "child-dot"
+            nested.mkdir()
+            (nested / "dot.toml").write_text('description = "nested"\n[schedule]\nmanual = true\n', encoding="utf-8")
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dirs = ["standalone-dot"]\n', encoding="utf-8")
+            app_single = load_app(tmp)
+            self.assertEqual(set(load_dots(app_single)), {"standalone-dot"})
+            self.assertIsNone(app_single.find_dot_dir("child-dot"))
+            self.assertEqual(cli_main(["--root", str(tmp), "new", "another"]), 1)
+
+            # dots_dir と dots_dirs の併用はエラー
+            (tmp / "localdots.toml").write_text(
+                '[paths]\ndots_dir = "group_a"\ndots_dirs = ["group_b"]\n', encoding="utf-8")
+            with self.assertRaises(ConfigError):
+                load_app(tmp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_find_root_env_and_init(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            ws = tmp / "my-workspace"
+            self.assertEqual(cli_main(["init", str(ws)]), 0)
+            self.assertTrue((ws / "localdots.toml").exists())
+            self.assertTrue((ws / ".env.example").exists())
+            self.assertTrue((ws / ".gitignore").exists())
+            self.assertTrue((ws / "dots").is_dir())
+            with mock.patch.dict(os.environ, {"LOCALDOTS_ROOT": str(ws)}):
+                self.assertEqual(find_root(tmp), ws.resolve())
+
+            # --root X init は X に作成し、--root と dir の併用はエラー
+            ws2 = tmp / "via-root"
+            self.assertEqual(cli_main(["--root", str(ws2), "init"]), 0)
+            self.assertTrue((ws2 / "localdots.toml").exists())
+            self.assertEqual(cli_main(["--root", str(ws2), "init", str(tmp / "other")]), 1)
+
+            # 明示した --root / LOCALDOTS_ROOT に localdots.toml が無ければエラー
+            missing = tmp / "no-such-ws"
+            self.assertEqual(cli_main(["--root", str(missing), "tick"]), 1)
+            with mock.patch.dict(os.environ, {"LOCALDOTS_ROOT": str(missing)}):
+                self.assertEqual(cli_main(["tick"]), 1)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_markdown_to_html(self):
+        h = markdown_to_html("# 見出し\n\n本文 **太字** [リンク](https://a.b/c?d=1&e=2)\n\n- 1つ目\n- 2つ目\n\n---\n<script>")
+        self.assertIn("<h1>見出し</h1>", h)
+        self.assertIn("<b>太字</b>", h)
+        self.assertIn('<a href="https://a.b/c?d=1&amp;e=2">リンク</a>', h)
+        self.assertIn("<ul>\n<li>1つ目</li>\n<li>2つ目</li>\n</ul>", h)
+        self.assertIn("&lt;script&gt;", h)
 
     def test_backend_profiles(self):
         tmp = Path(tempfile.mkdtemp())

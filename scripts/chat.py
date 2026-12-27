@@ -1,8 +1,7 @@
 """動いている LLM サーバーと、ターミナルで話す。サーバーの起動や停止はしない。
 
-    python scripts/chat.py                 # [backend] (Enpitsu, 8080)
-    python scripts/chat.py --backend qwen36 # [backends.qwen36] (8081)
-    python scripts/chat.py --backend qwen36 --think
+    python scripts/chat.py --root /path/to/workspace
+    python scripts/chat.py --backend alt --think
 
 /reset で会話を忘れる、/exit か Ctrl+C で終わる。
 """
@@ -20,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from localdots.cli import find_root  # noqa: E402
 from localdots.config import load_app  # noqa: E402
 from localdots.llm import ChatClient, LLMError  # noqa: E402
 
@@ -77,13 +77,14 @@ def main() -> int:
     for s in (sys.stdin, sys.stdout):
         s.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--root", type=Path, help="localdots.toml のあるフォルダー(省略時は LOCALDOTS_ROOT またはカレントから探す)")
     ap.add_argument("--backend", help="localdots.toml の [backends.<名前>] を使う")
     ap.add_argument("--think", action="store_true", help="思考モードを使う")
     ap.add_argument("--max-tokens", type=int, default=2048)
     ap.add_argument("--system", default="", help="システムプロンプト")
     args = ap.parse_args()
 
-    cfg = load_app(ROOT, args.backend).backend
+    cfg = load_app(args.root or find_root(Path.cwd()), args.backend).backend
     try:
         models = ChatClient(cfg).list_models()
     except LLMError as e:

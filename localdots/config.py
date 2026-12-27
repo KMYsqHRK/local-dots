@@ -61,9 +61,36 @@ class AppConfig:
     backend: BackendConfig
     dots_dir: Path
     state_dir: Path
+    dots_dirs: tuple[Path, ...] = ()
     backend_name: str = ""  # [backends.<name>] を選んだときの名前。空なら [backend] のまま
     # localdots.toml の [dots.<name>]。dot.toml の enabled / [schedule] / [settings] を上書きする
     dot_overrides: dict[str, dict] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if not self.dots_dirs:
+            self.dots_dirs = (self.dots_dir,)
+        else:
+            self.dots_dirs = tuple(self.dots_dirs)
+            self.dots_dir = self.dots_dirs[0]
+
+    def iter_dot_dirs(self) -> list[Path]:
+        """登録されている dots_dirs から dot ディレクトリを列挙する(単体 dot の子フォルダーは辿らない)。"""
+        found: list[Path] = []
+        for base in self.dots_dirs:
+            if not base.is_dir():
+                continue
+            if (base / "dot.toml").exists():
+                found.append(base)
+            else:
+                found.extend(p for p in sorted(base.iterdir()) if p.is_dir() and (p / "dot.toml").exists())
+        return found
+
+    def find_dot_dir(self, name: str) -> Path | None:
+        """登録されている dots_dirs から、指定した名前の dot ディレクトリを探す。"""
+        for p in self.iter_dot_dirs():
+            if p.name == name:
+                return p
+        return None
 
 
 def parse_duration(text: str) -> float:
@@ -97,10 +124,13 @@ def _read_toml(path: Path) -> dict:
         raise ConfigError(f"{path}: {e}") from e
 
 
-def load_app(root: Path, backend: str | None = None) -> AppConfig:
+def load_app(root: Path, backend: str | None = None, *, require_config: bool = False) -> AppConfig:
     """backend に名前を渡すと、[backend] の上に [backends.<name>] を重ねる(別のモデルを試すとき)。"""
     root = root.resolve()
-    raw = _read_toml(root / CONFIG_FILE) if (root / CONFIG_FILE).exists() else {}
+    cfg_path = root / CONFIG_FILE
+    if require_config and not cfg_path.exists():
+        raise ConfigError(f"{cfg_path} が見つかりません")
+    raw = _read_toml(cfg_path) if cfg_path.exists() else {}
     known = BackendConfig.__dataclass_fields__
     b = raw.get("backend", {})
     unknown = set(b) - set(known)
@@ -116,6 +146,28 @@ def load_app(root: Path, backend: str | None = None) -> AppConfig:
             raise ConfigError(f"backend {backend!r} が localdots.toml にありません。あるのは: {', '.join(profiles) or 'なし'}")
         b = {**b, **profiles[backend]}
     paths = raw.get("paths", {})
+    unknown_paths = set(paths) - {"dots_dir", "dots_dirs", "state_dir"}
+    if unknown_paths:
+        raise ConfigError(f"[paths] に知らない項目があります: {', '.join(sorted(unknown_paths))}")
+    if "dots_dir" in paths and "dots_dirs" in paths:
+        raise ConfigError("[paths] で dots_dir と dots_dirs は同時に指定できません")
+    if "dots_dirs" in paths:
+        raw_dirs = paths["dots_dirs"]
+        if not isinstance(raw_dirs, list) or not raw_dirs or not all(isinstance(x, str) for x in raw_dirs):
+            raise ConfigError("[paths].dots_dirs はパスのリストで書いてください")
+        resolved_dirs = tuple(dict.fromkeys((root / Path(p).expanduser()).resolve() for p in raw_dirs))
+        for p in resolved_dirs:
+            if not p.is_dir():
+                raise ConfigError(f"[paths].dots_dirs のフォルダーが見つかりません: {p}")
+    elif "dots_dir" in paths:
+        if not isinstance(paths["dots_dir"], str):
+            raise ConfigError("[paths].dots_dir は文字列で書いてください")
+        d = (root / Path(paths["dots_dir"]).expanduser()).resolve()
+        if not d.is_dir():
+            raise ConfigError(f"[paths].dots_dir のフォルダーが見つかりません: {d}")
+        resolved_dirs = (d,)
+    else:
+        resolved_dirs = ((root / "dots").resolve(),)
     overrides = raw.get("dots", {})
     for name, o in overrides.items():
         unknown = set(o) - {"enabled", "schedule", "settings"}
@@ -125,8 +177,9 @@ def load_app(root: Path, backend: str | None = None) -> AppConfig:
         root=root,
         backend=BackendConfig(**b),
         backend_name=backend or "",
-        dots_dir=root / paths.get("dots_dir", "dots"),
-        state_dir=root / paths.get("state_dir", "state"),
+        dots_dir=resolved_dirs[0],
+        dots_dirs=resolved_dirs,
+        state_dir=(root / Path(paths.get("state_dir", "state")).expanduser()).resolve(),
         dot_overrides=overrides,
     )
 
@@ -198,10 +251,9 @@ def load_dot(path: Path, override: dict | None = None) -> DotConfig:
 
 
 def load_dots(app: AppConfig) -> dict[str, DotConfig]:
-    if not app.dots_dir.is_dir():
-        return {}
-    return {
-        p.name: load_dot(p, app.dot_overrides.get(p.name))
-        for p in sorted(app.dots_dir.iterdir())
-        if p.is_dir() and (p / "dot.toml").exists()
-    }
+    dots: dict[str, DotConfig] = {}
+    for p in app.iter_dot_dirs():
+        if p.name in dots:
+            raise ConfigError(f"同名の dot {p.name!r} が複数あります: {dots[p.name].path} と {p}")
+        dots[p.name] = load_dot(p, app.dot_overrides.get(p.name))
+    return dots

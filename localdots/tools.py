@@ -55,6 +55,17 @@ class ToolContext:
     app: AppConfig | None = None  # 他の dot の状態や、レポートの置き場所(app.root)を知りたいとき
     run: dict[str, Any] = field(default_factory=dict)  # この実行の間だけ使うメモ(1回あたりの上限の数え上げなど)
 
+    def dot_dir(self, name: str) -> Path:
+        """別の dot のディレクトリを返す(複数の dots_dirs を横断して探す)。"""
+        if self.app is not None:
+            found = self.app.find_dot_dir(name)
+            if found is not None:
+                return found
+        sibling = self.dot.path.parent / name
+        if (sibling / "dot.toml").exists():
+            return sibling
+        raise FileNotFoundError(f"dot {name!r} が見つかりません")
+
 
 @dataclass
 class Param:
