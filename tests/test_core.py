@@ -270,8 +270,17 @@ class RootConfigTest(unittest.TestCase):
             # 明示した --root / LOCALDOTS_ROOT に localdots.toml が無ければエラー
             missing = tmp / "no-such-ws"
             self.assertEqual(cli_main(["--root", str(missing), "tick"]), 1)
+            self.assertFalse(missing.exists())  # 存在しない root には勝手に state を作らない
             with mock.patch.dict(os.environ, {"LOCALDOTS_ROOT": str(missing)}):
                 self.assertEqual(cli_main(["tick"]), 1)
+
+            # root が存在するときに load_app で失敗した場合は <root>/state/localdots.log にエラーを残す
+            broken = tmp / "broken-ws"
+            broken.mkdir()
+            (broken / "localdots.toml").write_text('[paths]\ndots_dirs = ["typo/dots"]\n', encoding="utf-8")
+            self.assertEqual(cli_main(["--root", str(broken), "tick"]), 1)
+            log_text = (broken / "state" / "localdots.log").read_text(encoding="utf-8")
+            self.assertIn("dots_dirs のフォルダーが見つかりません", log_text)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 

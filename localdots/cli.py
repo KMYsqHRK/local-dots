@@ -142,9 +142,9 @@ def cmd_status(app, dots, args) -> int:
     return 0
 
 
-def _logger(app, echo: bool = True):
+def _logger_dir(state_dir: Path, echo: bool = True):
     """画面と state/localdots.log の両方に書く(タスクスケジューラーから動かすと画面は無いので)。"""
-    path = app.state_dir / "localdots.log"
+    path = state_dir / "localdots.log"
     path.parent.mkdir(parents=True, exist_ok=True)
 
     def log(line: str) -> None:
@@ -154,6 +154,10 @@ def _logger(app, echo: bool = True):
             f.write(f"{now_local():%Y-%m-%d %H:%M:%S} {line}\n")
 
     return log
+
+
+def _logger(app, echo: bool = True):
+    return _logger_dir(app.state_dir, echo=echo)
 
 
 def _run_logger(app):
@@ -296,9 +300,10 @@ def main(argv: list[str] | None = None) -> int:
         "list": cmd_list, "status": cmd_status, "run": cmd_run, "tick": cmd_tick, "watch": cmd_watch,
         "inbox": cmd_inbox, "answer": cmd_answer, "new": cmd_new,
     }
+    root = (args.root or find_root(Path.cwd())).expanduser().resolve()
     try:
         explicit_root = args.root is not None or bool(os.environ.get("LOCALDOTS_ROOT"))
-        app = load_app(args.root or find_root(Path.cwd()), backend=args.backend, require_config=explicit_root)
+        app = load_app(root, backend=args.backend, require_config=explicit_root)
         dotenv.load(app.root / ".env")  # メールのパスワードや API キー(git に入れない)
         dots = load_dots(app)
         return commands[args.command](app, dots, args)
@@ -306,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"エラー: {e}", file=sys.stderr)
         if "app" in locals():
             _logger(app, echo=False)(f"エラー: {e}")
+        elif root.is_dir():
+            _logger_dir(root / "state", echo=False)(f"エラー: {e}")
         return 1
     except KeyboardInterrupt:
         return 130
